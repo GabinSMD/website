@@ -128,12 +128,12 @@ strong { font-weight: 600; color: var(--ink); }
 }
 .skip:focus { transform: none; }
 .ext { inline-size: 0.8em; block-size: 0.8em; flex: none; }
-.hero__stage figcaption a, .hero__more a, .quote a, .fact a {
+.hero__stage figcaption a, .hero__more a, .fact a {
   color: var(--ink); text-decoration: underline; text-decoration-color: var(--blue-text);
   text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
   transition: color 0.2s var(--ease);
 }
-.hero__stage figcaption a:hover, .hero__more a:hover, .quote a:hover, .fact a:hover { color: var(--blue-text); }
+.hero__stage figcaption a:hover, .hero__more a:hover, .fact a:hover { color: var(--blue-text); }
 
 /* ---------- Buttons ---------- */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -207,7 +207,6 @@ strong { font-weight: 600; color: var(--ink); }
 .hero__lead { margin-block-start: 1.25rem; max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); color: var(--ink-2); }
 .hero .actions { margin-block-start: 2rem; }
 .hero__more { margin-block-start: 1.25rem; font-size: 0.9375rem; color: var(--ink-2); }
-.hero__more + .hero__more { margin-block-start: 0.25rem; }
 .hero__more a, .hero__stage figcaption a, .fact a, .legal p a { display: inline-block; padding-block: 0.25rem; }
 .hero__stage figcaption { margin-block-start: 0.875rem; font-size: 0.875rem; color: var(--ink-2); }
 /* The frame takes the logo's geometry: two rounded corners, two cut ones */
@@ -278,12 +277,11 @@ strong { font-weight: 600; color: var(--ink); }
 .step { counter-increment: step; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline; align-content: start; }
 .step::before { content: counter(step); content: counter(step) / ""; font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--blue-text); font-variant-numeric: tabular-nums; }
 .step h4 { margin: 0; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
-.step p { grid-column: 2; margin-block-start: 0.375rem; font-size: 0.9375rem; color: var(--ink-2); }
-@media (max-width: 60rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.step p { grid-column: 2; margin-block-start: 0.375rem; font-size: 1rem; color: var(--ink-2); }
+@media (max-width: 75rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 30rem) { .steps { grid-template-columns: minmax(0, 1fr); } }
-/* Five steps: one row on wide screens, three then two in between */
-@media (width > 75rem) { .steps--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-@media (60rem < width <= 75rem) { .steps--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Five steps: three columns on wide screens, so each text keeps a readable width */
+@media (width > 60rem) { .steps--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .also { display: grid; align-items: baseline; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.5vw, 2rem); margin-block-start: var(--space-block); }
 .also h3 { font-size: 1.25rem; text-wrap: balance; }
@@ -302,9 +300,7 @@ strong { font-weight: 600; color: var(--ink); }
 #audit .tags { margin: 0; }
 #audit .tags li { font-size: 0.875rem; }
 .audit__cta { margin-block-start: var(--space-group); }
-.audit__trust { margin-block-start: 1rem; max-width: 48rem; font-size: 0.875rem; color: var(--ink-2); }
-.quote { margin-block-start: var(--space-block); font-size: 1.0625rem; color: var(--ink-2); }
-.quote a { display: inline-block; padding-block: 0.25rem; font-weight: 600; }
+.audit__trust { margin-block-start: 1rem; max-inline-size: 65ch; font-size: 0.9375rem; color: var(--ink-2); }
 
 /* Projets */
 .projects { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; }
@@ -322,7 +318,7 @@ strong { font-weight: 600; color: var(--ink); }
 .project__shot img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; filter: brightness(var(--shot-dim)); }
 .project__body { display: flex; flex-direction: column; flex: 1; padding: 1.375rem 1.5rem 1.25rem; }
 .project h3 { font-size: 1.25rem; }
-.project__desc { margin-block-start: 0.625rem; font-size: 0.9375rem; color: var(--ink-2); }
+.project__desc { margin-block-start: 0.625rem; font-size: 1rem; color: var(--ink-2); }
 .tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-block-start: 1rem; }
 .tags li { padding: 0.1875rem 0.625rem; background: var(--blue-soft); border-radius: var(--r-sm); font-size: 0.8125rem; font-weight: 600; color: var(--blue-text); }
 .project__links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-block-start: auto; padding-block-start: 1rem; }
@@ -362,7 +358,7 @@ strong { font-weight: 600; color: var(--ink); }
 .toolrows { margin: 0; border-block-start: 1px solid var(--line); }
 .toolrow { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0.25rem 2rem; padding-block: 0.875rem; border-block-end: 1px solid var(--line); }
 .toolrow dt { font-weight: 700; }
-.toolrow dd { color: var(--ink-2); }
+.toolrow dd { max-inline-size: 65ch; color: var(--ink-2); }
 @media (max-width: 48rem) { .toolrow { grid-template-columns: minmax(0, 1fr); } }
 
 #contact { padding-block-start: 0; }
@@ -428,6 +424,10 @@ strong { font-weight: 600; color: var(--ink); }
 .wizard__status { margin-block-start: 0.75rem; min-block-size: 1.5em; font-size: 0.9375rem; }
 .contact__alt { margin-block-start: 2rem; font-size: 0.9375rem; font-weight: 600; }
 .contact__alt + .actions { margin-block-start: 0.75rem; }
+/* With the questionnaire shown, the direct links step back so the questions lead */
+.contact__alt:not([hidden]) + .actions .btn { min-height: 2.75rem; padding-inline: 1rem; font-size: 0.875rem; }
+.contact__alt:not([hidden]) + .actions .btn--light { background: var(--veil); color: var(--on-blue); border-color: var(--veil-line); }
+.contact__alt:not([hidden]) + .actions .btn--light:hover { background: var(--veil-2); }
 
 /* Footer */
 .foot { border-block-start: 1px solid var(--line); padding-block: 1.75rem; font-size: 0.9375rem; color: var(--ink-2); }
@@ -462,7 +462,6 @@ strong { font-weight: 600; color: var(--ink); }
   .hero__text > :nth-child(2) { animation-delay: 0.06s; }
   .hero__text > :nth-child(3) { animation-delay: 0.12s; }
   .hero__text > :nth-child(4) { animation-delay: 0.18s; }
-  .hero__text > :nth-child(5) { animation-delay: 0.22s; }
   .hero__stage { animation: rise 0.8s var(--ease) 0.15s both; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
