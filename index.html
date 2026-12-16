@@ -26,6 +26,7 @@
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
+  <script type="module" src="contact.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -236,7 +237,7 @@
           </ol>
         </div>
         <div class="actions audit__cta">
-          <a class="btn btn--primary" href="mailto:contact@gabin-simond.fr?subject=Audit%20de%20s%C3%A9curit%C3%A9%20%E2%80%93%20questionnaire%20de%20cadrage">Demander le questionnaire de cadrage</a>
+          <a class="btn btn--primary" href="mailto:contact@gabin-simond.fr?subject=Audit%20de%20s%C3%A9curit%C3%A9%20%E2%80%93%20questionnaire%20de%20cadrage" data-wizard-start="audit">Demander le questionnaire de cadrage</a>
         </div>
         <p class="audit__trust">Ingénieur diplômé en cybersécurité, formation labellisée SecNumEdu par l’ANSSI · Accord de confidentialité sur demande · Les données consultées pendant les tests ne sont ni conservées ni réutilisées.</p>
       </div>
@@ -355,7 +356,75 @@
         <div class="contact">
           <svg class="contact__logo" viewBox="0 0 256 262" aria-hidden="true"><path d="M46 0H256V46H46V153H0V46A46 46 0 0 1 46 0ZM101 107H256V216A46 46 0 0 1 210 262H0V217H210V153H101Z"/></svg>
           <h2 id="t-contact">Parlons de votre besoin.</h2>
-          <p class="contact__lead">Décrivez-le en quelques lignes, avec votre contexte et votre échéance&nbsp;: je vous réponds avec un devis.</p>
+          <p class="contact__lead">Dites-m’en un peu plus sur votre projet&nbsp;: je vous réponds avec un devis.</p>
+          <div class="wizard" id="demande" hidden>
+            <p class="wizard__progress"></p>
+            <fieldset class="wizard__step" data-step="besoin" tabindex="-1">
+              <legend>De quoi avez-vous besoin&nbsp;?</legend>
+              <div class="wizard__choices">
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="outil" aria-pressed="false">Un outil sur mesure (application web ou mobile)</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="audit" aria-pressed="false">Un audit de sécurité ou un test d’intrusion</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="wordpress" aria-pressed="false">Un site WordPress clés en main</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="hebergement" aria-pressed="false">Sécurité et hébergement de vos services</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="autre" aria-pressed="false">Autre chose</button>
+              </div>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="outil" tabindex="-1" hidden>
+              <legend>Où en êtes-vous&nbsp;?</legend>
+              <div class="wizard__choices">
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="idee" aria-pressed="false">Ce n’est qu’une idée</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="clair" aria-pressed="false">Le besoin est clair, mais il n’y a pas encore d’outil</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="existant" aria-pressed="false">Un outil existe, à refaire ou à améliorer</button>
+              </div>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="audit" tabindex="-1" hidden>
+              <legend>Que faut-il tester&nbsp;? <span class="wizard__hint">Plusieurs choix possibles.</span></legend>
+              <div class="wizard__choices">
+                <label class="wizard__check"><input type="checkbox" value="Applications web et API"> Applications web et API</label>
+                <label class="wizard__check"><input type="checkbox" value="Applications mobiles"> Applications mobiles</label>
+                <label class="wizard__check"><input type="checkbox" value="Infrastructure exposée sur Internet"> Infrastructure exposée sur Internet</label>
+                <label class="wizard__check"><input type="checkbox" value="Réseau interne et Active Directory"> Réseau interne et Active Directory</label>
+                <label class="wizard__check"><input type="checkbox" value="Configuration du cloud et des postes"> Configuration du cloud et des postes</label>
+                <label class="wizard__check"><input type="checkbox" value="Je ne sais pas encore" data-unsure> Je ne sais pas encore</label>
+              </div>
+              <button class="btn btn--light wizard__next" type="button">Continuer</button>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="domaine" tabindex="-1" hidden>
+              <legend>Avez-vous déjà un nom de domaine&nbsp;?</legend>
+              <div class="wizard__choices">
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="oui" aria-pressed="false">Oui</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="non" aria-pressed="false">Non</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="nsp" aria-pressed="false">Je ne sais pas</button>
+              </div>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="echeance" tabindex="-1" hidden>
+              <legend>Pour quand&nbsp;?</legend>
+              <div class="wizard__choices">
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="vite" aria-pressed="false">Dès que possible</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="1-3" aria-pressed="false">Dans 1 à 3 mois</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="tard" aria-pressed="false">Plus tard</button>
+                <button class="btn btn--onblue wizard__choice" type="button" data-value="libre" aria-pressed="false">Pas de date fixe</button>
+              </div>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="contexte" tabindex="-1" hidden>
+              <legend><span id="wizard-q-contexte">Votre contexte en quelques mots</span></legend>
+              <p class="wizard__hint" id="wizard-hint">Facultatif. Par exemple&nbsp;: club de 200 adhérents, inscriptions gérées sur papier.</p>
+              <textarea id="wizard-contexte" rows="3" aria-labelledby="wizard-q-contexte" aria-describedby="wizard-hint"></textarea>
+              <p class="wizard__label" id="wizard-preview-label">Votre demande</p>
+              <pre class="wizard__preview" aria-labelledby="wizard-preview-label"></pre>
+              <div class="actions">
+                <a class="btn btn--light wizard__send" href="#demande">Préparer mon e-mail</a>
+                <button class="btn btn--onblue wizard__copy" type="button">Copier la demande</button>
+              </div>
+              <p class="wizard__status" role="status"></p>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+          </div>
+          <p class="contact__alt" data-wizard-alt hidden>Ou contactez-moi directement&nbsp;:</p>
           <div class="actions">
             <a class="btn btn--light" href="mailto:contact@gabin-simond.fr?subject=Mon%20besoin&amp;body=Bonjour%2C%0D%0A%0D%0AMon%20besoin%20%3A%0D%0A%0D%0AMon%20contexte%20%3A%0D%0A%0D%0AMon%20%C3%A9ch%C3%A9ance%20%3A%0D%0A">contact@gabin-simond.fr</a>
             <a class="btn btn--onblue" href="tel:+33761168918">+33 7 61 16 89 18</a>
