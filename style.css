@@ -294,6 +294,38 @@ strong { font-weight: 600; color: var(--ink); }
 .also__row a { display: inline-block; padding-block: 0.25rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--blue-text); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; transition: color 0.2s var(--ease); }
 .also__row a:hover { color: var(--blue-text); }
 @media (max-width: 46rem) { .also { grid-template-columns: minmax(0, 1fr); } .also__list { grid-column: auto; } .also__row { grid-template-columns: minmax(0, 1fr); } .also__row dd { grid-column: auto; } }
+/* Audit approaches: always open on wide screens, folded on phones so the section stays short.
+   Browsers without ::details-content keep a working fold everywhere. */
+.approach summary { font-weight: 700; list-style: none; }
+.approach summary::-webkit-details-marker { display: none; }
+.approach p { color: var(--ink-2); }
+@media (width > 46rem) {
+  .approach p { grid-column: 2 / -1; }
+  @supports selector(::details-content) {
+    .approach::details-content { grid-column: 2 / -1; content-visibility: visible; }
+    .approach summary { pointer-events: none; }
+  }
+  @supports not selector(::details-content) {
+    .approach summary { cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+  }
+}
+@media (width <= 46rem) {
+  .approach { padding-block: 0; row-gap: 0; }
+  .approach summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 2.75rem; padding-block: 0.5rem; cursor: pointer;
+  }
+  .approach summary::after {
+    content: ""; flex: none; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-end: 0.25rem;
+    border-inline-end: 2px solid var(--blue-text); border-block-end: 2px solid var(--blue-text);
+    transform: rotate(45deg); transition: transform 0.2s var(--ease);
+  }
+  .approach[open] summary::after { transform: rotate(-135deg); }
+  .approach p { padding-block-end: 1rem; }
+}
+@media print {
+  .approach::details-content { content-visibility: visible; }
+}
 /* Audit: its own section, after the custom-tool offer */
 /* In #audit, the first topic sits right under the intro */
 #audit .offer + .also { margin-block-start: var(--space-group); }
