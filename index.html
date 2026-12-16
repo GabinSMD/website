@@ -52,6 +52,7 @@
       <nav aria-label="Navigation principale">
         <ul class="nav__links">
           <li><a href="#services">Services</a></li>
+          <li><a href="#audit">Audit</a></li>
           <li><a href="#projets">Projets</a></li>
           <li><a href="#profil">Profil</a></li>
         </ul>
@@ -75,6 +76,7 @@
             <a class="btn btn--ghost" href="#services">Voir les services</a>
           </div>
           <p class="hero__more">Comprendre, cadrer, construire, mettre en ligne&nbsp;: <a href="#t-methode">comment se déroule une mission</a>.</p>
+          <p class="hero__more">Besoin de tester votre sécurité&nbsp;? Découvrez l’<a href="#audit">audit et test d’intrusion</a>.</p>
         </div>
         <figure class="hero__stage">
           <a class="frame" href="#p-treizero" tabindex="-1" aria-hidden="true">
@@ -93,8 +95,39 @@
         <div class="head">
           <h2 id="t-services">Services</h2>
         </div>
+        <ul class="offers" role="list">
+          <li class="offer-card">
+            <p class="offer-card__title">Un outil sur mesure pour votre métier</p>
+            <p>Une application web ou mobile, conçue à partir de votre besoin, sécurisée dès le départ et hébergée pour vous.</p>
+            <a class="offer-card__link" href="#sur-mesure">Voir l’offre sur mesure<svg class="arr" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21M16 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </li>
+          <li class="offer-card">
+            <p class="offer-card__title">Audit de sécurité et test d’intrusion</p>
+            <p>Ce qu’un attaquant pourrait faire sur votre site, votre application ou votre réseau, testé dans un cadre écrit et signé.</p>
+            <a class="offer-card__link" href="#audit">Voir l’offre d’audit<svg class="arr" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21M16 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </li>
+        </ul>
+        <div class="also">
+          <h3>Aussi</h3>
+          <dl class="also__list">
+            <div class="also__row">
+              <dt>Sites WordPress clés en main</dt>
+              <dd>Installation, sécurisation, sauvegardes automatiques, nom de domaine et&nbsp;hébergement.</dd>
+            </div>
+            <div class="also__row">
+              <dt>Sécurité et hébergement</dt>
+              <dd>La sécurité intégrée au pipeline et des services auto-hébergés sous Docker, documentés, comme sur <a href="#p-homelab">mon homelab</a>.</dd>
+            </div>
+          </dl>
+        </div>
+        <p class="quote">Un besoin, même encore flou&nbsp;? Écrivez à <a href="mailto:contact@gabin-simond.fr?subject=Mon%20besoin&amp;body=Bonjour%2C%0D%0A%0D%0AMon%20besoin%20%3A%0D%0A%0D%0AMon%20contexte%20%3A%0D%0A%0D%0AMon%20%C3%A9ch%C3%A9ance%20%3A%0D%0A">contact@gabin-simond.fr</a> ou appelez le <a href="tel:+33761168918">+33&nbsp;7&nbsp;61&nbsp;16&nbsp;89&nbsp;18</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--wash" id="sur-mesure" aria-labelledby="t-sur-mesure">
+      <div class="wrap">
         <div class="offer">
-          <h3>Un outil sur mesure pour votre métier</h3>
+          <h2 id="t-sur-mesure">Un outil sur mesure pour votre métier</h2>
           <p>Consultant intégration, j’ai une double vision&nbsp;: le produit et le métier d’un côté, la solution technique de l’autre. Je pars de votre besoin et je construis l’application qui y répond, web ou mobile, utilisable hors-ligne s’il le faut.</p>
         </div>
         <p class="needs__label" id="t-preuves">Quatre outils que j’ai conçus, chacun parti d’un besoin concret</p>
@@ -120,68 +153,6 @@
             <p class="need__tool"><a href="#p-ecole">École SaaS</a></p>
           </li>
         </ul>
-        <div class="audit" id="audit">
-          <div class="offer">
-            <h3 id="t-audit">Audit de sécurité et test d’intrusion</h3>
-            <p>Vous voulez savoir ce qu’un attaquant pourrait faire sur votre site, votre application ou votre réseau&nbsp;? Je le teste, dans un cadre écrit et signé, puis je vous explique ce que j’ai trouvé et comment le corriger.</p>
-          </div>
-          <div class="also">
-            <h4 id="t-perimetre">Ce que je teste</h4>
-            <ul class="tags also__list" role="list" aria-labelledby="t-perimetre">
-              <li>Applications web et API</li>
-              <li>Applications mobiles</li>
-              <li>Infrastructure exposée sur Internet</li>
-              <li>Réseau interne et Active Directory</li>
-              <li>Configuration du cloud et des postes</li>
-            </ul>
-          </div>
-          <div class="also">
-            <h4>Trois approches, selon ce que vous voulez savoir</h4>
-            <dl class="also__list">
-              <div class="also__row">
-                <dt>Boîte noire</dt>
-                <dd>Je pars de zéro, comme un attaquant extérieur. Réaliste, mais moins exhaustif.</dd>
-              </div>
-              <div class="also__row">
-                <dt>Boîte grise</dt>
-                <dd>Je dispose d’un compte utilisateur. C’est le meilleur rapport entre réalisme et couverture, et le choix le plus courant.</dd>
-              </div>
-              <div class="also__row">
-                <dt>Boîte blanche</dt>
-                <dd>J’ai accès au code et à la configuration. C’est l’approche la plus complète, pour un audit en profondeur.</dd>
-              </div>
-            </dl>
-          </div>
-          <div class="method">
-            <h4 id="t-audit-etapes">Comment ça se passe</h4>
-            <ol class="steps steps--5" role="list" aria-labelledby="t-audit-etapes">
-              <li class="step">
-                <h5>Cadrage</h5>
-                <p>Vous remplissez un court questionnaire, puis nous en parlons 30&nbsp;minutes.</p>
-              </li>
-              <li class="step">
-                <h5>Devis et autorisation</h5>
-                <p>Vous recevez une proposition chiffrée, puis une lettre d’autorisation fixe le périmètre exact et les dates. Aucun test ne commence sans elle.</p>
-              </li>
-              <li class="step">
-                <h5>Tests</h5>
-                <p>Ils sont menés aux dates convenues, sans interrompre votre activité. Une faille critique vous est signalée tout de suite.</p>
-              </li>
-              <li class="step">
-                <h5>Rapport et restitution</h5>
-                <p>Vous recevez une synthèse pour la direction et le détail technique de chaque faille, avec sa gravité et la correction proposée. Nous en parlons ensemble.</p>
-              </li>
-              <li class="step">
-                <h5>Contre-audit (option)</h5>
-                <p>Je vérifie que les corrections fonctionnent.</p>
-              </li>
-            </ol>
-          </div>
-          <div class="actions audit__cta">
-            <a class="btn btn--primary" href="mailto:contact@gabin-simond.fr?subject=Audit%20de%20s%C3%A9curit%C3%A9%20%E2%80%93%20questionnaire%20de%20cadrage">Demander le questionnaire de cadrage</a>
-          </div>
-          <p class="audit__trust">Ingénieur diplômé en cybersécurité, formation labellisée SecNumEdu par l’ANSSI · Accord de confidentialité sur demande · Les données consultées pendant les tests ne sont ni conservées ni réutilisées.</p>
-        </div>
         <div class="method">
           <h3 id="t-methode">Comment se déroule une mission</h3>
           <ol class="steps" role="list" aria-labelledby="t-methode">
@@ -203,20 +174,71 @@
             </li>
           </ol>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="audit" aria-labelledby="t-audit">
+      <div class="wrap">
+        <div class="offer">
+          <h2 id="t-audit">Audit de sécurité et test d’intrusion</h2>
+          <p>Vous voulez savoir ce qu’un attaquant pourrait faire sur votre site, votre application ou votre réseau&nbsp;? Je le teste, dans un cadre écrit et signé, puis je vous explique ce que j’ai trouvé et comment le corriger.</p>
+        </div>
         <div class="also">
-          <h3>Aussi</h3>
+          <h3 id="t-perimetre">Ce que je teste</h3>
+          <ul class="tags also__list" role="list" aria-labelledby="t-perimetre">
+            <li>Applications web et API</li>
+            <li>Applications mobiles</li>
+            <li>Infrastructure exposée sur Internet</li>
+            <li>Réseau interne et Active Directory</li>
+            <li>Configuration du cloud et des postes</li>
+          </ul>
+        </div>
+        <div class="also">
+          <h3>Trois approches, selon ce que vous voulez savoir</h3>
           <dl class="also__list">
             <div class="also__row">
-              <dt>Sites WordPress clés en main</dt>
-              <dd>Installation, sécurisation, sauvegardes automatiques, nom de domaine et&nbsp;hébergement.</dd>
+              <dt>Boîte noire</dt>
+              <dd>Je pars de zéro, comme un attaquant extérieur. Réaliste, mais moins exhaustif.</dd>
             </div>
             <div class="also__row">
-              <dt>Sécurité et hébergement</dt>
-              <dd>La sécurité intégrée au pipeline et des services auto-hébergés sous Docker, documentés, comme sur <a href="#p-homelab">mon homelab</a>.</dd>
+              <dt>Boîte grise</dt>
+              <dd>Je dispose d’un compte utilisateur. C’est le meilleur rapport entre réalisme et couverture, et le choix le plus courant.</dd>
+            </div>
+            <div class="also__row">
+              <dt>Boîte blanche</dt>
+              <dd>J’ai accès au code et à la configuration. C’est l’approche la plus complète, pour un audit en profondeur.</dd>
             </div>
           </dl>
         </div>
-        <p class="quote">Un besoin, même encore flou&nbsp;? Écrivez à <a href="mailto:contact@gabin-simond.fr?subject=Mon%20besoin&amp;body=Bonjour%2C%0D%0A%0D%0AMon%20besoin%20%3A%0D%0A%0D%0AMon%20contexte%20%3A%0D%0A%0D%0AMon%20%C3%A9ch%C3%A9ance%20%3A%0D%0A">contact@gabin-simond.fr</a> ou appelez le <a href="tel:+33761168918">+33&nbsp;7&nbsp;61&nbsp;16&nbsp;89&nbsp;18</a>.</p>
+        <div class="method">
+          <h3 id="t-audit-etapes">Comment ça se passe</h3>
+          <ol class="steps steps--5" role="list" aria-labelledby="t-audit-etapes">
+            <li class="step">
+              <h4>Cadrage</h4>
+              <p>Vous remplissez un court questionnaire, puis nous en parlons 30&nbsp;minutes.</p>
+            </li>
+            <li class="step">
+              <h4>Devis et autorisation</h4>
+              <p>Vous recevez une proposition chiffrée, puis une lettre d’autorisation fixe le périmètre exact et les dates. Aucun test ne commence sans elle.</p>
+            </li>
+            <li class="step">
+              <h4>Tests</h4>
+              <p>Ils sont menés aux dates convenues, sans interrompre votre activité. Une faille critique vous est signalée tout de suite.</p>
+            </li>
+            <li class="step">
+              <h4>Rapport et restitution</h4>
+              <p>Vous recevez une synthèse pour la direction et le détail technique de chaque faille, avec sa gravité et la correction proposée. Nous en parlons ensemble.</p>
+            </li>
+            <li class="step">
+              <h4>Contre-audit (option)</h4>
+              <p>Je vérifie que les corrections fonctionnent.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="actions audit__cta">
+          <a class="btn btn--primary" href="mailto:contact@gabin-simond.fr?subject=Audit%20de%20s%C3%A9curit%C3%A9%20%E2%80%93%20questionnaire%20de%20cadrage">Demander le questionnaire de cadrage</a>
+        </div>
+        <p class="audit__trust">Ingénieur diplômé en cybersécurité, formation labellisée SecNumEdu par l’ANSSI · Accord de confidentialité sur demande · Les données consultées pendant les tests ne sont ni conservées ni réutilisées.</p>
       </div>
     </section>
 

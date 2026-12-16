@@ -33,6 +33,10 @@
   --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 28px; --r-cut: 4px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  /* Spacing: three steps, so a change of topic reads as more space than a change of item */
+  --space-section: clamp(4.5rem, 9vw, 7.5rem);
+  --space-block: clamp(3rem, 6.5vw, 5.5rem);
+  --space-group: clamp(1.5rem, 3vw, 2.25rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @media (prefers-color-scheme: dark) {
@@ -203,6 +207,7 @@ strong { font-weight: 600; color: var(--ink); }
 .hero__lead { margin-block-start: 1.25rem; max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); color: var(--ink-2); }
 .hero .actions { margin-block-start: 2rem; }
 .hero__more { margin-block-start: 1.25rem; font-size: 0.9375rem; color: var(--ink-2); }
+.hero__more + .hero__more { margin-block-start: 0.25rem; }
 .hero__more a, .hero__stage figcaption a, .fact a, .legal p a { display: inline-block; padding-block: 0.25rem; }
 .hero__stage figcaption { margin-block-start: 0.875rem; font-size: 0.875rem; color: var(--ink-2); }
 /* The frame takes the logo's geometry: two rounded corners, two cut ones */
@@ -219,18 +224,31 @@ strong { font-weight: 600; color: var(--ink); }
 }
 
 /* ---------- Sections ---------- */
-.section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.section { padding-block: var(--space-section); }
 .section--wash { background: var(--wash); border-block: 1px solid var(--line); }
 .section h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.375rem); letter-spacing: -0.03em; }
-.head { margin-block-end: clamp(1.75rem, 4vw, 2.75rem); }
+.head { margin-block-end: var(--space-group); }
 .head p { margin-block-start: 0.75rem; max-width: 40rem; font-size: 1.0625rem; color: var(--ink-2); }
 
-/* Services: one main offer, proved by the tools; two secondary lines.
-   The section title steps back so the offer is the dominant heading. */
-#services .head { margin-block-end: 1rem; }
-#services .head h2 { font-size: 1.25rem; letter-spacing: -0.01em; color: var(--ink-2); }
-.offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.5vw, 2rem); align-items: start; margin-block-end: clamp(2rem, 4vw, 3rem); }
-.offer h3 { font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.1; }
+/* Services: an overview of the two offers, each detailed in its own section */
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.5rem); }
+.offer-card {
+  display: flex; flex-direction: column; gap: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+}
+.offer-card__title { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); text-wrap: balance; }
+.offer-card p:not(.offer-card__title) { color: var(--ink-2); }
+.offer-card__link {
+  display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start; min-height: 2.75rem; margin-block-start: auto;
+  font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--blue-text); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+  transition: color 0.2s var(--ease);
+}
+.offer-card__link:hover { color: var(--blue-text); }
+@media (max-width: 46rem) { .offers { grid-template-columns: minmax(0, 1fr); } }
+
+.offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.5vw, 2rem); align-items: start; margin-block-end: var(--space-group); }
+.offer h2 { font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.1; }
 .offer p { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); color: var(--ink-2); }
 .needs__label { margin-block-end: 0.875rem; font-weight: 600; color: var(--ink-2); }
 @media (max-width: 60rem) { .offer { grid-template-columns: minmax(0, 1fr); } }
@@ -254,12 +272,12 @@ strong { font-weight: 600; color: var(--ink); }
   .need__problem { grid-column: 1 / -1; }
 }
 /* Method: a real sequence, so a numbered list */
-.method { margin-block-start: clamp(2.5rem, 5vw, 3.5rem); }
-.method h3 { font-size: 1.25rem; margin-block-end: 1.5rem; }
+.method { margin-block-start: var(--space-block); }
+.method h3 { font-size: 1.25rem; margin-block-end: var(--space-group); }
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 2.5vw, 2rem); margin: 0; padding: 0; list-style: none; }
-.step { counter-increment: step; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline; align-content: start; padding-block-start: 1rem; border-block-start: 1px solid var(--line-strong); }
+.step { counter-increment: step; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline; align-content: start; }
 .step::before { content: counter(step); content: counter(step) / ""; font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--blue-text); font-variant-numeric: tabular-nums; }
-.step h4, .step h5 { margin: 0; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+.step h4 { margin: 0; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
 .step p { grid-column: 2; margin-block-start: 0.375rem; font-size: 0.9375rem; color: var(--ink-2); }
 @media (max-width: 60rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 30rem) { .steps { grid-template-columns: minmax(0, 1fr); } }
@@ -267,12 +285,10 @@ strong { font-weight: 600; color: var(--ink); }
 @media (width > 75rem) { .steps--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (60rem < width <= 75rem) { .steps--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-.also { display: grid; align-items: baseline; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.5vw, 2rem); margin-block-start: clamp(2.5rem, 5vw, 3.5rem); padding-block-start: clamp(2rem, 4vw, 2.75rem); border-block-start: 1px solid var(--line-strong); }
-.also h3 { font-size: 1.25rem; }
-.also > h4, .method > h4 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.022em; line-height: 1.15; text-wrap: balance; }
-.method > h4 { margin-block-end: 1.5rem; }
+.also { display: grid; align-items: baseline; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.5vw, 2rem); margin-block-start: var(--space-block); }
+.also h3 { font-size: 1.25rem; text-wrap: balance; }
 .also__list { grid-column: 2 / -1; margin: 0; }
-.also__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem clamp(1rem, 2.5vw, 2rem); padding-block: 0.875rem; border-block-end: 1px solid var(--line); }
+.also__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem clamp(1rem, 2.5vw, 2rem); padding-block: 1.125rem; border-block-end: 1px solid var(--line); }
 .also__row:first-child { padding-block-start: 0; }
 .also__row dt { font-weight: 700; }
 .also__row dd { grid-column: 2 / -1; color: var(--ink-2); }
@@ -280,14 +296,14 @@ strong { font-weight: 600; color: var(--ink); }
 .also__row a { display: inline-block; padding-block: 0.25rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--blue-text); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; transition: color 0.2s var(--ease); }
 .also__row a:hover { color: var(--blue-text); }
 @media (max-width: 46rem) { .also { grid-template-columns: minmax(0, 1fr); } .also__list { grid-column: auto; } .also__row { grid-template-columns: minmax(0, 1fr); } .also__row dd { grid-column: auto; } }
-/* Audit: a second offer, ruled off from the first and its proofs */
-.audit { margin-block-start: clamp(2.5rem, 5vw, 3.5rem); padding-block-start: clamp(2rem, 4vw, 2.75rem); border-block-start: 1px solid var(--line-strong); }
-.audit .offer { margin-block-end: 0; }
-.audit .tags { margin: 0; }
-.audit .tags li { font-size: 0.875rem; }
-.audit__cta { margin-block-start: clamp(2rem, 4vw, 2.5rem); }
+/* Audit: its own section, after the custom-tool offer */
+/* In #audit, the first topic sits right under the intro */
+#audit .offer + .also { margin-block-start: var(--space-group); }
+#audit .tags { margin: 0; }
+#audit .tags li { font-size: 0.875rem; }
+.audit__cta { margin-block-start: var(--space-group); }
 .audit__trust { margin-block-start: 1rem; max-width: 48rem; font-size: 0.875rem; color: var(--ink-2); }
-.quote { margin-block-start: clamp(2rem, 4vw, 3rem); padding-block-start: 1.25rem; border-block-start: 1px solid var(--line); font-size: 1.0625rem; color: var(--ink-2); }
+.quote { margin-block-start: var(--space-block); font-size: 1.0625rem; color: var(--ink-2); }
 .quote a { display: inline-block; padding-block: 0.25rem; font-weight: 600; }
 
 /* Projets */
@@ -402,6 +418,7 @@ strong { font-weight: 600; color: var(--ink); }
   .hero__text > :nth-child(2) { animation-delay: 0.06s; }
   .hero__text > :nth-child(3) { animation-delay: 0.12s; }
   .hero__text > :nth-child(4) { animation-delay: 0.18s; }
+  .hero__text > :nth-child(5) { animation-delay: 0.22s; }
   .hero__stage { animation: rise 0.8s var(--ease) 0.15s both; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
