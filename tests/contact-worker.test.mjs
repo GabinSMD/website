@@ -1,5 +1,5 @@
 // Tests of the contact Worker logic. Run from the repository root with: node --test
-import { test } from 'node:test';
+import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { validate, isEmail, cleanText, buildMime, handle, limiterKey, LIMITS } from '../worker/handler.js';
 
@@ -90,8 +90,18 @@ test('the rate limiter and a failed send are reported', async () => {
   const limited = envWith(sent, { LIMITER: { limit: async () => ({ success: false }) } });
   assert.equal((await handle(request(GOOD), limited, wrap)).status, 429);
   const broken = { ...ENV, LIMITER: { limit: async () => ({ success: true }) }, SEND_EMAIL: { send: async () => { throw new Error('down'); } } };
-  assert.equal((await handle(request(GOOD), broken, wrap)).status, 502);
+  const logged = mock.method(console, 'error', () => {});
+  try {
+    assert.equal((await handle(request(GOOD), broken, wrap)).status, 502);
+  } finally {
+    logged.mock.restore();
+  }
   assert.equal(sent.length, 0);
+  // The failure is logged, without any visitor data.
+  assert.equal(logged.mock.callCount(), 1);
+  const line = logged.mock.calls[0].arguments.join(' ');
+  assert.match(line, /down/);
+  for (const value of [GOOD.email, GOOD.name, GOOD.body]) assert.ok(!line.includes(value), value);
 });
 
 test('without the rate limiter binding, nothing is sent (fail closed)', async () => {

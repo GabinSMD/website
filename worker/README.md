@@ -15,16 +15,16 @@ Tant qu'il n'est pas déployé, le site continue de marcher. L'envoi échoue, et
 - `index.js` : le point d'entrée Cloudflare, qui relie `handler.js` à `cloudflare:email`.
 - `wrangler.toml` : la configuration (route, adresses, liaison d'envoi d'e-mail, limite de débit).
 
-## Déployer, une seule fois (à faire par Gabin)
+## Déployer
 
 Le courrier de `gabin-simond.fr` arrive chez Proton : il ne faut **pas** activer Email Routing sur le domaine principal, qui remplacerait ses MX. Le Worker envoie depuis un sous-domaine dédié, `formulaire.gabin-simond.fr`.
 
-1. **Email Sending sur le sous-domaine** (fait le 17/12/2026) :
+1. **Email Sending sur le sous-domaine** :
    ```bash
    npx wrangler@latest email sending enable formulaire.gabin-simond.fr
    ```
    Cloudflare ajoute les enregistrements MX, SPF, DKIM et DMARC du sous-domaine seulement. Les MX du domaine principal ne changent pas.
-2. **Adresse de destination vérifiée** (ajoutée le 17/12/2026) : avec l'offre gratuite, le Worker ne peut écrire qu'à une adresse vérifiée.
+2. **Adresse de destination vérifiée** : avec l'offre gratuite, le Worker ne peut écrire qu'à une adresse vérifiée.
    ```bash
    npx wrangler@latest email routing addresses create contact@gabin-simond.fr
    ```

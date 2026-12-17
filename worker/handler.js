@@ -121,7 +121,7 @@ export async function handle(request, env, makeMessage) {
   try {
     await env.SEND_EMAIL.send(makeMessage(env.FROM_ADDRESS, env.TO_ADDRESS, mime));
   } catch (err) {
-    // Only the error message: no visitor data in the logs.
+    // Only Cloudflare's error message, never the request data (tested).
     console.error('send failed:', err && err.message);
     return json(502, { ok: false, error: 'send' });
   }
