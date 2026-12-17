@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Gabin Simond, outils sur mesure, cybersécurité et DevSecOps</title>
   <meta name="description" content="Votre problématique, une réponse sur mesure. Gabin Simond, ingénieur cybersécurité&nbsp;: développement, tests d’intrusion et DevSecOps, en indépendant.">
@@ -354,7 +354,7 @@
         <div class="contact">
           <svg class="contact__logo" viewBox="0 0 256 262" aria-hidden="true"><path d="M46 0H256V46H46V153H0V46A46 46 0 0 1 46 0ZM101 107H256V216A46 46 0 0 1 210 262H0V217H210V153H101Z"/></svg>
           <h2 id="t-contact">Parlons de votre besoin.</h2>
-          <p class="contact__lead">Dites-m’en un peu plus sur votre projet&nbsp;: je vous réponds avec un devis.</p>
+          <p class="contact__lead">Dites-m’en un peu plus sur votre projet&nbsp;: je vous réponds sous 72&nbsp;h ouvrées avec un devis. Le premier échange est gratuit.</p>
           <div class="wizard" id="demande" hidden>
             <p class="wizard__progress"></p>
             <fieldset class="wizard__step" data-step="besoin" tabindex="-1">
@@ -411,16 +411,40 @@
             <fieldset class="wizard__step" data-step="contexte" tabindex="-1" hidden>
               <legend><span id="wizard-q-contexte">Votre contexte en quelques mots</span></legend>
               <p class="wizard__hint" id="wizard-hint">Facultatif. Par exemple&nbsp;: club de 200 adhérents, inscriptions gérées sur papier.</p>
-              <textarea id="wizard-contexte" rows="3" aria-labelledby="wizard-q-contexte" aria-describedby="wizard-hint"></textarea>
+              <textarea id="wizard-contexte" rows="3" aria-labelledby="wizard-q-contexte" aria-describedby="wizard-hint wizard-count"></textarea>
+              <p class="wizard__count" id="wizard-count"></p>
+              <button class="btn btn--light wizard__next" type="button">Continuer</button>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="coordonnees" tabindex="-1" hidden>
+              <legend>Où puis-je vous répondre&nbsp;?</legend>
+              <div class="wizard__field">
+                <label for="wizard-email">Votre e-mail</label>
+                <input id="wizard-email" type="email" autocomplete="email" inputmode="email" required>
+                <p class="wizard__error" id="wizard-email-error" hidden>Indiquez une adresse e-mail valide pour que je puisse vous répondre.</p>
+              </div>
+              <div class="wizard__field">
+                <label for="wizard-name">Votre nom <span class="wizard__optional">(facultatif)</span></label>
+                <input id="wizard-name" type="text" autocomplete="name" maxlength="100">
+              </div>
+              <div class="wizard__trap" aria-hidden="true">
+                <label for="wizard-hp">Laisser ce champ vide</label>
+                <input id="wizard-hp" type="text" tabindex="-1" autocomplete="off">
+              </div>
               <p class="wizard__label" id="wizard-preview-label">Votre demande</p>
               <pre class="wizard__preview" aria-labelledby="wizard-preview-label"></pre>
               <div class="actions">
-                <a class="btn btn--light wizard__send" href="#demande">Préparer mon e-mail</a>
-                <button class="btn btn--onblue wizard__copy" type="button">Copier la demande</button>
+                <button class="btn btn--light wizard__send" type="button">Envoyer ma demande</button>
               </div>
               <p class="wizard__status" role="status"></p>
+              <p class="wizard__fallback">Vous préférez votre messagerie&nbsp;? <a class="wizard__mailto" href="#demande">Préparer un e-mail</a> ou <button class="wizard__copy" type="button">copier la demande</button>.</p>
+              <p class="wizard__privacy">Votre demande m’est transmise par e-mail, sans être conservée par le site. <a href="mentions-legales.html#donnees" target="_blank" rel="noopener">En savoir plus (nouvel onglet)</a>.</p>
               <button class="wizard__back" type="button">Retour</button>
             </fieldset>
+            <div class="wizard__done" role="status" tabindex="-1" hidden>
+              <p class="wizard__done-title">Merci, votre demande est envoyée.</p>
+              <p>Je vous réponds sous 72&nbsp;h ouvrées à l’adresse indiquée.</p>
+            </div>
           </div>
           <p class="contact__alt" data-wizard-alt hidden>Ou contactez-moi directement&nbsp;:</p>
           <div class="actions">
