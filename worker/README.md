@@ -17,14 +17,22 @@ Tant qu'il n'est pas déployé, le site continue de marcher. L'envoi échoue, et
 
 ## Déployer, une seule fois (à faire par Gabin)
 
-1. **Email Routing.** Dans le tableau de bord Cloudflare, sur la zone `gabin-simond.fr`, activer Email Routing.
-2. **Adresse de destination.** Vérifier l'adresse qui doit recevoir les demandes.
-   - La liaison `send_email` n'écrit qu'à une **adresse de destination vérifiée**.
-   - Si `contact@gabin-simond.fr` est elle-même une adresse de routage qui renvoie vers une autre boîte, mettre cette boîte vérifiée dans `destination_address` et dans `TO_ADDRESS`. On peut le faire en variable secrète plutôt que dans le fichier public : voir ci-dessous.
-3. **Expéditeur.** L'adresse `FROM_ADDRESS` (`formulaire@gabin-simond.fr`) doit appartenir à la zone. Aucune boîte n'est nécessaire.
+Le courrier de `gabin-simond.fr` arrive chez Proton : il ne faut **pas** activer Email Routing sur le domaine principal, qui remplacerait ses MX. Le Worker envoie depuis un sous-domaine dédié, `formulaire.gabin-simond.fr`.
+
+1. **Email Sending sur le sous-domaine** (fait le 17/12/2026) :
+   ```bash
+   npx wrangler@latest email sending enable formulaire.gabin-simond.fr
+   ```
+   Cloudflare ajoute les enregistrements MX, SPF, DKIM et DMARC du sous-domaine seulement. Les MX du domaine principal ne changent pas.
+2. **Adresse de destination vérifiée** (ajoutée le 17/12/2026) : avec l'offre gratuite, le Worker ne peut écrire qu'à une adresse vérifiée.
+   ```bash
+   npx wrangler@latest email routing addresses create contact@gabin-simond.fr
+   ```
+   Cliquer ensuite le lien reçu dans la boîte. Sans cette vérification, Cloudflare refuse l'envoi (`recipient_plan_restricted`).
+3. **Expéditeur.** `FROM_ADDRESS` (`envoi@formulaire.gabin-simond.fr`) doit appartenir au sous-domaine. Aucune boîte n'est nécessaire.
 4. **Déploiement.** Depuis ce dossier :
    ```bash
-   npx wrangler login
+   npx wrangler login   # si besoin
    npx wrangler deploy
    ```
    La route `gabin-simond.fr/api/contact` est créée sur la zone. Le site doit passer par Cloudflare (nuage orange), ce qui est déjà le cas.

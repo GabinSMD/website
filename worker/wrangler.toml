@@ -8,10 +8,11 @@ routes = [{ pattern = "gabin-simond.fr/api/contact", zone_name = "gabin-simond.f
 
 [vars]
 ALLOWED_ORIGIN = "https://gabin-simond.fr"
-FROM_ADDRESS = "formulaire@gabin-simond.fr"
+# Subdomain onboarded to Email Sending; the apex domain's mail stays with Proton.
+FROM_ADDRESS = "envoi@formulaire.gabin-simond.fr"
 TO_ADDRESS = "contact@gabin-simond.fr"
 
-# Sends only to this address, which must be a verified destination in Email Routing.
+# Sends only to this address, which must be a verified destination address on the account.
 [[send_email]]
 name = "SEND_EMAIL"
 destination_address = "contact@gabin-simond.fr"

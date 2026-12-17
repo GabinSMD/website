@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validate, isEmail, cleanText, buildMime, handle, limiterKey, LIMITS } from '../worker/handler.js';
 
-const ENV = { ALLOWED_ORIGIN: 'https://gabin-simond.fr', FROM_ADDRESS: 'formulaire@gabin-simond.fr', TO_ADDRESS: 'contact@gabin-simond.fr' };
+const ENV = { ALLOWED_ORIGIN: 'https://gabin-simond.fr', FROM_ADDRESS: 'envoi@formulaire.gabin-simond.fr', TO_ADDRESS: 'contact@gabin-simond.fr' };
 const GOOD = { need: 'audit', email: 'jeanne@example.org', name: 'Jeanne', body: 'Besoin : Audit\nÉchéance : Plus tard', website: '' };
 
 function request(payload, { origin = ENV.ALLOWED_ORIGIN, method = 'POST', type = 'application/json' } = {}) {
@@ -48,7 +48,7 @@ test('the e-mail headers cannot be injected and the body is base64 UTF-8', () =>
   assert.match(head, /^Reply-To: <jeanne@example\.org>$/m);
   assert.match(head, /^To: <contact@gabin-simond\.fr>$/m);
   assert.match(head, /^Subject: =\?UTF-8\?B\?/m);
-  assert.match(head, /^Message-ID: <abc@gabin-simond\.fr>$/m);
+  assert.match(head, /^Message-ID: <abc@formulaire\.gabin-simond\.fr>$/m);
   assert.doesNotMatch(head, /Bcc/);
   const decoded = new TextDecoder().decode(Uint8Array.from(atob(body.replace(/\r\n/g, '')), (c) => c.charCodeAt(0)));
   assert.match(decoded, /Échéance/);

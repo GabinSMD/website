@@ -120,7 +120,9 @@ export async function handle(request, env, makeMessage) {
   const mime = buildMime(checked.data, { from: env.FROM_ADDRESS, to: env.TO_ADDRESS });
   try {
     await env.SEND_EMAIL.send(makeMessage(env.FROM_ADDRESS, env.TO_ADDRESS, mime));
-  } catch {
+  } catch (err) {
+    // Only the error message: no visitor data in the logs.
+    console.error('send failed:', err && err.message);
     return json(502, { ok: false, error: 'send' });
   }
   return json(200, { ok: true });
