@@ -1,9 +1,9 @@
 // Tests of the contact Worker logic. Run from the repository root with: node --test
-import { test } from 'node:test';
+import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { validate, isEmail, cleanText, buildMime, handle, limiterKey, LIMITS } from '../worker/handler.js';
 
-const ENV = { ALLOWED_ORIGIN: 'https://gabin-simond.fr', FROM_ADDRESS: 'formulaire@gabin-simond.fr', TO_ADDRESS: 'contact@gabin-simond.fr' };
+const ENV = { ALLOWED_ORIGIN: 'https://gabin-simond.fr', FROM_ADDRESS: 'envoi@formulaire.gabin-simond.fr', TO_ADDRESS: 'contact@gabin-simond.fr' };
 const GOOD = { need: 'audit', email: 'jeanne@example.org', name: 'Jeanne', body: 'Besoin : Audit\nÉchéance : Plus tard', website: '' };
 
 function request(payload, { origin = ENV.ALLOWED_ORIGIN, method = 'POST', type = 'application/json' } = {}) {
@@ -48,7 +48,7 @@ test('the e-mail headers cannot be injected and the body is base64 UTF-8', () =>
   assert.match(head, /^Reply-To: <jeanne@example\.org>$/m);
   assert.match(head, /^To: <contact@gabin-simond\.fr>$/m);
   assert.match(head, /^Subject: =\?UTF-8\?B\?/m);
-  assert.match(head, /^Message-ID: <abc@gabin-simond\.fr>$/m);
+  assert.match(head, /^Message-ID: <abc@formulaire\.gabin-simond\.fr>$/m);
   assert.doesNotMatch(head, /Bcc/);
   const decoded = new TextDecoder().decode(Uint8Array.from(atob(body.replace(/\r\n/g, '')), (c) => c.charCodeAt(0)));
   assert.match(decoded, /Échéance/);
@@ -90,8 +90,18 @@ test('the rate limiter and a failed send are reported', async () => {
   const limited = envWith(sent, { LIMITER: { limit: async () => ({ success: false }) } });
   assert.equal((await handle(request(GOOD), limited, wrap)).status, 429);
   const broken = { ...ENV, LIMITER: { limit: async () => ({ success: true }) }, SEND_EMAIL: { send: async () => { throw new Error('down'); } } };
-  assert.equal((await handle(request(GOOD), broken, wrap)).status, 502);
+  const logged = mock.method(console, 'error', () => {});
+  try {
+    assert.equal((await handle(request(GOOD), broken, wrap)).status, 502);
+  } finally {
+    logged.mock.restore();
+  }
   assert.equal(sent.length, 0);
+  // The failure is logged, without any visitor data.
+  assert.equal(logged.mock.callCount(), 1);
+  const line = logged.mock.calls[0].arguments.join(' ');
+  assert.match(line, /down/);
+  for (const value of [GOOD.email, GOOD.name, GOOD.body]) assert.ok(!line.includes(value), value);
 });
 
 test('without the rate limiter binding, nothing is sent (fail closed)', async () => {
