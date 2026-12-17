@@ -414,7 +414,7 @@ strong { font-weight: 600; color: var(--ink); }
 @media (max-width: 60rem) { .contact__logo { display: none; } }
 
 /* Contact questionnaire: shown by contact.js only, on the blue panel */
-.wizard[hidden], .wizard__step[hidden], .contact__alt[hidden] { display: none; }
+.wizard[hidden], .wizard__step[hidden], .contact__alt[hidden], .wizard__done[hidden], .wizard__error[hidden], .wizard__progress[hidden] { display: none; }
 .wizard { max-width: 40rem; margin-block-start: 2rem; }
 .wizard__progress { margin-block-end: 0.5rem; font-size: 0.875rem; font-weight: 600; }
 .wizard__step { min-width: 0; margin: 0; padding: 0; border: 0; border-radius: var(--r-sm); }
@@ -440,12 +440,12 @@ strong { font-weight: 600; color: var(--ink); }
   background: none; border: 0; color: var(--on-blue); font: inherit; font-weight: 600; cursor: pointer;
   text-decoration: underline; text-decoration-color: var(--veil-line); text-underline-offset: 0.2em;
 }
-.wizard textarea {
+.wizard textarea, .wizard input[type="email"], .wizard input[type="text"] {
   display: block; inline-size: 100%; margin-block-start: 0.75rem; padding: 0.75rem 1rem;
   background: var(--veil-2); color: var(--on-blue); border: 1px solid var(--veil-line); border-radius: var(--r-md);
   font: inherit; resize: vertical;
 }
-.wizard textarea:focus-visible { outline: 2px solid var(--on-blue); outline-offset: 2px; }
+.wizard textarea:focus-visible, .wizard input:focus-visible { outline: 2px solid var(--on-blue); outline-offset: 2px; }
 .wizard__label { margin-block: 1.25rem 0.5rem; font-size: 0.875rem; font-weight: 600; }
 .wizard__preview {
   margin: 0; padding: 0.875rem 1rem;
@@ -454,6 +454,27 @@ strong { font-weight: 600; color: var(--ink); }
 }
 .wizard .actions { margin-block-start: 1.25rem; }
 .wizard__status { margin-block-start: 0.75rem; min-block-size: 1.5em; font-size: 0.9375rem; }
+.wizard__count { margin-block-start: 0.375rem; font-size: 0.875rem; }
+.wizard__field + .wizard__field { margin-block-start: 1rem; }
+.wizard__field label { display: block; font-weight: 600; }
+.wizard__field input { min-block-size: 2.875rem; margin-block-start: 0.375rem; }
+.wizard input[aria-invalid="true"] { border-color: var(--on-blue); border-width: 2px; }
+.wizard__optional { font-weight: 400; }
+.wizard__error { margin-block-start: 0.375rem; font-weight: 600; }
+.wizard__error::before { content: "! "; }
+/* Honeypot: off screen for people, still in the form for bots */
+.wizard__trap { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wizard__send[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
+.wizard__fallback, .wizard__privacy { margin-block-start: 0.75rem; font-size: 0.9375rem; line-height: 2; }
+.wizard__fallback a, .wizard__fallback button, .wizard__privacy a {
+  display: inline; padding: 0.625rem 0; background: none; border: 0;
+  color: var(--on-blue); font: inherit; font-weight: 600; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--veil-line); text-underline-offset: 0.2em;
+}
+.wizard__done { padding: 1.25rem 1.5rem; background: var(--veil); border: 1px solid var(--veil-line); border-radius: var(--r-md); }
+.wizard__done:focus { outline: 2px solid var(--on-blue); outline-offset: 3px; }
+.wizard__done-title { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; }
+.wizard__done p + p { margin-block-start: 0.5rem; }
 .contact__alt { margin-block-start: 2rem; font-size: 0.9375rem; font-weight: 600; }
 .contact__alt + .actions { margin-block-start: 0.75rem; }
 /* With the questionnaire shown, the direct links step back so the questions lead */

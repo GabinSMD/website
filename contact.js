@@ -1,8 +1,12 @@
-// Questionnaire de contact : quelques questions à choix, puis une demande prête à envoyer par e-mail.
-// Rien n'est envoyé ni stocké par le site : le visiteur ouvre sa messagerie ou copie le texte.
+// Questionnaire de contact : quelques questions à choix, puis la demande est envoyée directement.
+// L'envoi passe par le Worker Cloudflare de /api/contact (dossier worker/), qui transmet un e-mail sans rien stocker.
+// Si l'envoi échoue, le visiteur peut toujours ouvrir sa messagerie avec la demande pré-remplie, ou la copier.
 // Sans JavaScript, le questionnaire reste caché et les liens de contact habituels suffisent.
 
 export const ADDRESS = 'contact@gabin-simond.fr';
+export const ENDPOINT = '/api/contact';
+// Au-delà, certains clients mail tronquent ou refusent le lien mailto de secours.
+export const MAILTO_MAX = 2000;
 
 // Objet de l'e-mail selon le besoin choisi.
 export const SUBJECTS = {
@@ -26,14 +30,13 @@ export const LINES = {
   contexte: 'Contexte'
 };
 
-// Assez court pour que le lien mailto reste sous la limite de certains clients mail (environ 2 000 caractères).
 export const CONTEXT_MAX = 500;
 
 // Les étapes du parcours, dans l'ordre, pour un besoin donné.
 export function stepsFor(besoin) {
   var steps = ['besoin'];
   if (BRANCH[besoin]) steps.push(BRANCH[besoin]);
-  steps.push('echeance', 'contexte');
+  steps.push('echeance', 'contexte', 'coordonnees');
   return steps;
 }
 
@@ -46,7 +49,7 @@ export function buildMessage(answers) {
     var answer = answers[step];
     var text = '';
     if (step === 'contexte') text = Array.from(String(answer || '').trim()).slice(0, CONTEXT_MAX).join('');
-    else if (answer && answer.labels) text = answer.labels.join(', ');
+    else if (answer && answer.labels) text = answer.labels.length ? answer.labels.join(', ') : 'non précisé';
     else if (answer && answer.label) text = answer.label;
     if (text) lines.push(LINES[step] + ' : ' + text);
   });
@@ -56,11 +59,34 @@ export function buildMessage(answers) {
   };
 }
 
+// Lien mailto de secours. Le corps est raccourci un caractère à la fin à la fois (avec « … ») tant que le lien encodé
+// dépasse MAILTO_MAX : un accent prend 6 caractères encodés, un emoji 12. Le corps fait au plus ~1 000 caractères.
 export function mailtoHref(message, address) {
   var crlf = function (s) { return s.replace(/\r?\n/g, '\r\n'); };
-  return 'mailto:' + (address || ADDRESS) +
-    '?subject=' + encodeURIComponent(message.subject) +
-    '&body=' + encodeURIComponent(crlf(message.body));
+  var head = 'mailto:' + (address || ADDRESS) + '?subject=' + encodeURIComponent(message.subject) + '&body=';
+  var chars = Array.from(message.body);
+  var href = head + encodeURIComponent(crlf(message.body));
+  while (href.length > MAILTO_MAX && chars.length) {
+    chars.pop();
+    href = head + encodeURIComponent(crlf(chars.join('') + '…'));
+  }
+  return href;
+}
+
+// Données envoyées au Worker. « website » est le champ piège, caché aux personnes et rempli par les robots.
+export function buildPayload(answers, contact) {
+  return {
+    need: answers.besoin ? answers.besoin.value : '',
+    email: String(contact.email || '').trim(),
+    name: String(contact.name || '').trim(),
+    body: buildMessage(answers).body,
+    website: contact.website || ''
+  };
+}
+
+// Même règle que le Worker : une adresse simple, sans espace.
+export function isEmail(value) {
+  return /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(String(value || '').trim());
 }
 
 // ---------- Page ----------
@@ -70,25 +96,36 @@ function setup(root) {
   var steps = Array.prototype.slice.call(root.querySelectorAll('[data-step]'));
   var progress = root.querySelector('.wizard__progress');
   var preview = root.querySelector('.wizard__preview');
+  var mailto = root.querySelector('.wizard__mailto');
   var send = root.querySelector('.wizard__send');
   var status = root.querySelector('.wizard__status');
   var context = root.querySelector('#wizard-contexte');
+  var counter = root.querySelector('#wizard-count');
+  var email = root.querySelector('#wizard-email');
+  var emailError = root.querySelector('#wizard-email-error');
+  var name = root.querySelector('#wizard-name');
+  var trap = root.querySelector('#wizard-hp');
+  var done = root.querySelector('.wizard__done');
+  var sending = false;
 
   function current() { return history[history.length - 1]; }
 
   function refresh() {
     var message = buildMessage(answers);
     preview.textContent = 'Objet : ' + message.subject + '\n\n' + message.body;
-    send.href = mailtoHref(message);
+    mailto.href = mailtoHref(message);
   }
 
   function show(step, focus) {
     steps.forEach(function (el) { el.hidden = el.dataset.step !== step; });
+    done.hidden = true;
+    progress.hidden = false;
+    if (!sending) resetSend();
     // Le nombre d'étapes dépend du besoin : il n'est affiché qu'une fois le besoin choisi.
     progress.textContent = step === 'besoin' ? 'Étape 1' :
       'Étape ' + (stepsFor(answers.besoin.value).indexOf(step) + 1) + ' sur ' + stepsFor(answers.besoin.value).length;
     status.textContent = '';
-    if (step === 'contexte') refresh();
+    if (step === 'coordonnees') refresh();
     if (focus) root.querySelector('[data-step="' + step + '"]').focus();
   }
 
@@ -113,20 +150,20 @@ function setup(root) {
     if (!target || !root.contains(target)) return;
     if (target.classList.contains('wizard__choice')) choose(target);
     else if (target.classList.contains('wizard__next')) {
-      var checked = root.querySelectorAll('[data-step="' + current() + '"] input:checked');
-      answers[current()] = { labels: Array.prototype.map.call(checked, function (c) { return c.value; }) };
+      if (current() === 'audit') {
+        var checked = root.querySelectorAll('[data-step="audit"] input:checked');
+        answers.audit = { labels: Array.prototype.map.call(checked, function (c) { return c.value; }) };
+      }
       next();
-    } else if (target.classList.contains('wizard__back') && history.length > 1) {
+    } else if (target === send) submit(); else if (target.classList.contains('wizard__back') && history.length > 1) {
       history.pop();
       show(current(), true);
     } else if (target.classList.contains('wizard__copy')) {
       var message = buildMessage(answers);
       var text = 'À : ' + ADDRESS + '\nObjet : ' + message.subject + '\n\n' + message.body;
-      // Vider puis réécrire, pour qu'un lecteur d'écran annonce aussi un second clic.
-      var say = function (msg) { status.textContent = ''; setTimeout(function () { status.textContent = msg; }, 50); };
-      var done = function () { say('Demande copiée. Collez-la dans un e-mail à ' + ADDRESS + '.'); };
+      var copied = function () { say('Demande copiée. Collez-la dans un e-mail à ' + ADDRESS + '.'); };
       var fail = function () { say('Copie impossible : sélectionnez le texte de la demande ci-dessus.'); };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fail);
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(copied, fail);
       else fail();
     }
   });
@@ -141,8 +178,73 @@ function setup(root) {
     });
   });
 
+  // Vider puis réécrire, pour qu'un lecteur d'écran annonce aussi un message répété.
+  function say(msg) { status.textContent = ''; setTimeout(function () { status.textContent = msg; }, 50); }
+
+  function showEmailError(on) {
+    email.setAttribute('aria-invalid', String(on));
+    // Le message n'est relié au champ que lorsqu'il est affiché, sinon il serait lu en permanence.
+    if (on) email.setAttribute('aria-describedby', 'wizard-email-error');
+    else email.removeAttribute('aria-describedby');
+    emailError.hidden = !on;
+  }
+
+  function resetSend() {
+    send.removeAttribute('aria-disabled');
+    send.textContent = 'Envoyer ma demande';
+  }
+
+  function submit() {
+    if (sending) return;
+    if (!isEmail(email.value)) { showEmailError(true); email.focus(); return; }
+    showEmailError(false);
+    sending = true;
+    // aria-disabled plutôt que disabled : le bouton garde le focus clavier pendant l'envoi.
+    send.setAttribute('aria-disabled', 'true');
+    send.textContent = 'Envoi en cours…';
+    say('Envoi en cours…');
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller && setTimeout(function () { controller.abort(); }, 10000);
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(buildPayload(answers, { email: email.value, name: name.value, website: trap.value })),
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        if (!response.ok || !data.ok) throw new Error(data.error || String(response.status));
+      });
+    }).then(function () {
+      steps.forEach(function (el) { el.hidden = true; });
+      progress.hidden = true;
+      status.textContent = '';
+      resetSend();
+      done.hidden = false;
+      done.focus();
+    }).catch(function (error) {
+      resetSend();
+      send.focus();
+      if (error && error.message === 'email') { showEmailError(true); email.focus(); return; }
+      say('L’envoi n’a pas abouti. Envoyez votre demande depuis votre messagerie, ou copiez-la, avec les liens ci-dessous.');
+    }).then(function () {
+      sending = false;
+      if (timer) clearTimeout(timer);
+    });
+  }
+
+  // Entrée dans un champ des coordonnées envoie la demande, comme dans un formulaire.
+  [email, name].forEach(function (field) {
+    field.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') { event.preventDefault(); submit(); }
+    });
+  });
+
+  email.addEventListener('input', function () { if (email.getAttribute('aria-invalid') === 'true' && isEmail(email.value)) showEmailError(false); });
+
   context.maxLength = CONTEXT_MAX;
-  context.addEventListener('input', function () { answers.contexte = context.value; refresh(); });
+  function count() { counter.textContent = Array.from(context.value).length + ' / ' + CONTEXT_MAX; }
+  context.addEventListener('input', function () { answers.contexte = context.value; count(); });
+  count();
 
   // Un lien « data-wizard-start » ouvre le questionnaire sur un besoin déjà choisi.
   document.querySelectorAll('[data-wizard-start]').forEach(function (link) {
