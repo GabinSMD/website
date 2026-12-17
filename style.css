@@ -337,10 +337,10 @@ strong { font-weight: 600; color: var(--ink); }
 /* Projets */
 .projects { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; }
 .project {
-  position: relative; grid-column: span 2; display: flex; flex-direction: column; overflow: hidden;
+  position: relative; grid-column: span 3; display: flex; flex-direction: column; overflow: hidden;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-2);
 }
-.project:target, .private:target { border-color: var(--blue-text); box-shadow: 0 0 0 2px var(--blue-text); }
+.project:target { border-color: var(--blue-text); box-shadow: 0 0 0 2px var(--blue-text); }
 .project--lead { grid-column: 1 / -1; flex-direction: row; }
 .project--lead .project__shot { flex: 0 0 56%; border-block-end: 0; border-inline-end: 1px solid var(--line); }
 .project--lead .project__body { justify-content: center; padding: clamp(1.5rem, 3vw, 2.5rem); }
@@ -360,16 +360,8 @@ strong { font-weight: 600; color: var(--ink); }
   transition: color 0.2s var(--ease);
 }
 .project__links a:hover { color: var(--blue-text); }
-.private { margin-block-start: 1rem; margin-inline-start: -0.875rem; padding: 0.625rem 0.875rem; border: 1px solid transparent; border-radius: var(--r-sm); color: var(--ink-2); }
-@media (max-width: 64rem) { .project { grid-column: span 3; } .project--lead, .project:nth-child(4) { grid-column: 1 / -1; } }
-@media (min-width: 48.0625rem) and (max-width: 64rem) {
-  .project:nth-child(4) { flex-direction: row; }
-  .project:nth-child(4) .project__shot { flex: 0 0 56%; border-block-end: 0; border-inline-end: 1px solid var(--line); }
-  .project:nth-child(4) .project__body { justify-content: center; padding: clamp(1.5rem, 3vw, 2.5rem); }
-  .project:nth-child(4) .project__links { margin-block-start: 0; }
-}
 @media (max-width: 48rem) {
-  .project, .project:nth-child(4) { grid-column: 1 / -1; }
+  .project { grid-column: 1 / -1; }
   .project--lead { flex-direction: column; }
   .project--lead .project__shot { flex: none; border-inline-end: 0; border-block-end: 1px solid var(--line); }
 }
