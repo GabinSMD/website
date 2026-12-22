@@ -121,8 +121,8 @@ function setup(root) {
     done.hidden = true;
     progress.hidden = false;
     if (!sending) resetSend();
-    // Le nombre d'étapes dépend du besoin : il n'est affiché qu'une fois le besoin choisi.
-    progress.textContent = step === 'besoin' ? 'Étape 1, sur 4 ou 5 au total' :
+    // Le nombre exact d'étapes dépend du besoin : il n'est connu qu'une fois le besoin choisi.
+    progress.textContent = step === 'besoin' ? 'Étape 1 sur 4 ou 5' :
       'Étape ' + (stepsFor(answers.besoin.value).indexOf(step) + 1) + ' sur ' + stepsFor(answers.besoin.value).length;
     status.textContent = '';
     if (step === 'coordonnees') refresh();

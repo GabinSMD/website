@@ -198,6 +198,8 @@ strong { font-weight: 600; color: var(--ink); }
   html { scroll-padding-top: 1rem; }
 }
 @media (max-width: 23rem) {
+  .nav__links { margin-inline-start: -0.5rem; }
+  .nav__links a { padding-inline: 0.5rem; white-space: nowrap; }
   .nav .brand span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
@@ -336,12 +338,15 @@ strong { font-weight: 600; color: var(--ink); }
   transition: color 0.2s var(--ease);
 }
 .project__links a:hover { color: var(--blue-text); }
+/* Tablets: three columns would be too narrow to read, so the smaller projects become full-width text rows */
+@media (max-width: 64rem) {
+  .project--more { grid-column: 1 / -1; }
+  .project--more .project__shot { display: none; }
+}
 @media (max-width: 48rem) {
   .project { grid-column: 1 / -1; }
   .project--lead { flex-direction: column; }
   .project--lead .project__shot { flex: none; border-inline-end: 0; border-block-end: 1px solid var(--line); }
-  /* Phones: the smaller projects keep their text only, so the list stays short */
-  .project--more .project__shot, .project--more .tags { display: none; }
 }
 
 /* Phones, where the header scrolls away: the contact button stays at hand between the hero and the profile */
@@ -353,6 +358,7 @@ strong { font-weight: 600; color: var(--ink); }
     background: var(--paper); border-block-start: 1px solid var(--line);
   }
   .follow__cta .btn { display: flex; }
+  #services { border-block-end: 0; }
   html { scroll-padding-bottom: 5rem; }
 }
 
