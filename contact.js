@@ -122,7 +122,7 @@ function setup(root) {
     progress.hidden = false;
     if (!sending) resetSend();
     // Le nombre d'étapes dépend du besoin : il n'est affiché qu'une fois le besoin choisi.
-    progress.textContent = step === 'besoin' ? 'Étape 1' :
+    progress.textContent = step === 'besoin' ? 'Étape 1, sur 4 ou 5 au total' :
       'Étape ' + (stepsFor(answers.besoin.value).indexOf(step) + 1) + ' sur ' + stepsFor(answers.besoin.value).length;
     status.textContent = '';
     if (step === 'coordonnees') refresh();
@@ -162,7 +162,7 @@ function setup(root) {
       var message = buildMessage(answers);
       var text = 'À : ' + ADDRESS + '\nObjet : ' + message.subject + '\n\n' + message.body;
       var copied = function () { say('Demande copiée. Collez-la dans un e-mail à ' + ADDRESS + '.'); };
-      var fail = function () { say('Copie impossible : sélectionnez le texte de la demande ci-dessus.'); };
+      var fail = function () { root.querySelector('.wizard__recap').open = true; say('Copie impossible : sélectionnez le texte de la demande ci-dessus.'); };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(copied, fail);
       else fail();
     }
