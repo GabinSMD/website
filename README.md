@@ -12,6 +12,10 @@ python3 -m http.server 8000
 
 Puis ouvrir <http://localhost:8000>.
 
+## Modifier le style ou le questionnaire
+
+Cloudflare garde `style.css` et `contact.js` en cache jusqu’à 4 heures. À chaque modification de l’un d’eux, changer le `?v=` de son adresse dans les pages HTML (numéro de la PR, par exemple), sinon la nouvelle page s’affiche avec l’ancien fichier.
+
 ## Tests
 
 La logique du questionnaire et celle du Worker sont testées avec Node 22.7 ou plus récent, sans dépendance :
