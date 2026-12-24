@@ -24,7 +24,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=30">
   <script src="theme.js"></script>
   <script type="module" src="contact.js?v=25"></script>
   <script type="application/ld+json">
@@ -149,8 +149,8 @@
           <li class="project" id="p-dentisync">
             <div class="project__shot">
               <picture>
-              <source type="image/webp" srcset="images/screens/dentisync-720.webp 720w, images/screens/dentisync-1440.webp 1440w" sizes="(max-width: 48rem) calc(100vw - 4rem), (max-width: 77rem) 50vw, 568px">
-              <img src="images/screens/dentisync.jpg" width="1440" height="900" alt="Capture d’écran du site DentiSync" loading="lazy">
+              <source type="image/webp" srcset="images/screens/dentisync-accueil-720.webp 720w, images/screens/dentisync-accueil-1440.webp 1440w" sizes="(max-width: 48rem) calc(100vw - 4rem), (max-width: 77rem) 50vw, 568px">
+              <img src="images/screens/dentisync-accueil.jpg" width="1440" height="900" alt="Capture d’écran du site DentiSync" loading="lazy">
             </picture>
             </div>
             <div class="project__body">
@@ -219,14 +219,14 @@
           <li class="project project--more" id="p-scrutateur">
             <div class="project__shot">
               <picture>
-              <source type="image/webp" srcset="images/screens/scrutateur-720.webp 720w, images/screens/scrutateur-1440.webp 1440w" sizes="(max-width: 64rem) 1px, (max-width: 77rem) 33vw, 370px">
-              <img src="images/screens/scrutateur.jpg" width="1440" height="900" alt="Capture d’écran de l’application Scrutateur" loading="lazy">
+              <source type="image/webp" srcset="images/screens/scrutateur-mobile-720.webp 720w, images/screens/scrutateur-mobile-1440.webp 1440w" sizes="(max-width: 64rem) 1px, (max-width: 77rem) 33vw, 370px">
+              <img src="images/screens/scrutateur-mobile.jpg" width="1440" height="900" alt="Un exercice guidé dans Scrutateur, affiché sur un téléphone" loading="lazy">
             </picture>
             </div>
             <div class="project__body">
               <h3>Scrutateur</h3>
-              <p class="project__desc">L’entraînement à la formation de scrutateur en danse sportive&nbsp;: exercices guidés sur le Skating System, QCM, révision espacée, feuilles de juges à contrôler, compétition complète et examen blanc.</p>
-              <ul class="tags"><li>Danse sportive</li><li>JavaScript</li><li>PWA</li><li>Cloudflare Workers</li></ul>
+              <p class="project__desc">Une web app mobile pour s’entraîner à la formation de scrutateur en danse sportive&nbsp;: exercices guidés sur le Skating System, QCM, révision espacée, feuilles de juges à contrôler, compétition complète et examen blanc. Elle s’ajoute à l’écran d’accueil du téléphone.</p>
+              <ul class="tags"><li>Web app mobile</li><li>Danse sportive</li><li>JavaScript</li><li>Cloudflare Workers</li></ul>
               <ul class="project__links"><li><a href="https://scrutateur.gabin-simond.fr/" rel="noopener">Ouvrir l’app<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
             </div>
           </li>
@@ -305,6 +305,22 @@
               <p>Je vérifie que les corrections fonctionnent.</p>
             </li>
           </ol>
+        </div>
+        <div class="also">
+          <h3 id="t-extrait">Ce que vous recevez pour chaque faille</h3>
+          <article class="also__list finding" aria-labelledby="t-extrait">
+            <p class="finding__note">Exemple inventé, sur une boutique en ligne fictive</p>
+            <h4>Un client connecté peut lire et modifier les commandes des autres</h4>
+            <p class="finding__level"><strong>Gravité élevée</strong> CVSS 3.1&nbsp;: 8,1 sur 10</p>
+            <dl>
+              <dt>Constat</dt>
+              <dd>Le site vérifie que le visiteur est connecté, mais pas que la commande lui appartient. En changeant le numéro dans l’adresse de la page, un client ouvre la commande de quelqu’un d’autre.</dd>
+              <dt>Conséquence</dt>
+              <dd>Le nom, l’adresse et les achats de tous les clients sont exposés. Une adresse de livraison peut aussi être changée avant l’envoi du colis.</dd>
+              <dt>Correction proposée</dt>
+              <dd>À chaque lecture et à chaque modification, vérifier côté serveur que la commande appartient au compte connecté, et refuser l’accès sinon. Un test automatique évite que la faille revienne.</dd>
+            </dl>
+          </article>
         </div>
         <ul class="audit__trust" role="list">
           <li>Ingénieur diplômé en cybersécurité, formation labellisée SecNumEdu par l’ANSSI</li>
