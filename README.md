@@ -14,7 +14,7 @@ Puis ouvrir <http://localhost:8000>.
 
 ## Modifier le style ou le questionnaire
 
-Cloudflare garde `style.css` et `contact.js` en cache jusqu’à 4 heures. À chaque modification de l’un d’eux, changer le `?v=` de son adresse dans les pages HTML (numéro de la PR, par exemple), sinon la nouvelle page s’affiche avec l’ancien fichier.
+Cloudflare garde `style.css` et `contact.js` en cache jusqu’à 4 heures. À chaque modification de l’un d’eux, changer le `?v=` de son adresse dans les pages HTML (numéro de la PR, par exemple), sinon la nouvelle page s’affiche avec l’ancien fichier. Même règle pour `images/icones.svg`, qui regroupe les pictogrammes (Lucide) et les logos des technologies (Simple Icons).
 
 ## Tests
 
