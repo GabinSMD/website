@@ -1,13 +1,13 @@
 # Worker de contact
 
-Le formulaire du site envoie la demande en JSON à `https://gabin-simond.fr/api/contact`.
+Le questionnaire du site envoie la demande en JSON à `https://gabin-simond.fr/api/contact`.
 
 Ce Worker Cloudflare fait trois choses :
 - il vérifie la demande : origine, type, taille, adresse e-mail, champ piège et limite de 5 envois par minute et par adresse IP ;
 - il la transmet par e-mail à `contact@gabin-simond.fr`, avec l'adresse du visiteur en « Répondre à » ;
 - il ne stocke rien.
 
-Tant qu'il n'est pas déployé, le site continue de marcher. L'envoi échoue, et le formulaire propose alors de préparer l'e-mail dans la messagerie du visiteur ou de copier la demande.
+Tant qu'il n'est pas déployé, le site continue de marcher. L'envoi échoue, et le questionnaire propose alors de préparer l'e-mail dans la messagerie du visiteur ou de copier la demande.
 
 ## Fichiers
 

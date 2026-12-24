@@ -122,7 +122,7 @@
           </ol>
         </div>
         <div class="actions offer__cta">
-          <a class="btn btn--primary" href="#contact" data-need="outil">Décrire mon besoin</a>
+          <a class="btn btn--primary" href="#contact" data-wizard-start="outil">Décrire mon besoin</a>
           <a class="btn btn--ghost" href="#projets">Voir mes projets</a>
         </div>
       </div>
@@ -293,7 +293,7 @@
             <li class="flow__step">
               <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg></span>
               <h4>Cadrage</h4>
-              <p>Votre demande, puis 30&nbsp;minutes d’échange</p>
+              <p>Un questionnaire, 30&nbsp;minutes d’échange</p>
             </li>
             <li class="flow__step">
               <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#signature"/></svg></span>
@@ -344,7 +344,7 @@
           <li>Vos données ni conservées ni réutilisées</li>
         </ul>
         <div class="actions offer__cta">
-          <a class="btn btn--primary" href="mailto:contact@gabin-simond.fr?subject=Audit%20de%20s%C3%A9curit%C3%A9%20%E2%80%93%20demande" data-need="audit">Décrire mon besoin d’audit</a>
+          <a class="btn btn--primary" href="mailto:contact@gabin-simond.fr?subject=Audit%20de%20s%C3%A9curit%C3%A9%20%E2%80%93%20questionnaire%20de%20cadrage" data-wizard-start="audit">Décrire mon besoin d’audit</a>
         </div>
       </div>
     </section>
@@ -430,7 +430,7 @@
       </div>
     </section>
 
-    <section class="section" id="contact" aria-labelledby="t-contact">
+    <section class="section section--wash" id="contact" aria-labelledby="t-contact">
       <div class="wrap">
         <div class="contact">
           <div class="contact__text">
@@ -442,40 +442,99 @@
               <li><a href="https://github.com/GabinSMD" rel="noopener"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#github"/></svg>GitHub</a></li>
             </ul>
           </div>
-          <form class="form" id="demande" aria-labelledby="t-contact" novalidate hidden>
-            <fieldset class="form__needs">
-              <legend>Votre besoin</legend>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="besoin" value="outil"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#marteau"/></svg>Outil sur mesure</label>
-                <label class="chip"><input type="radio" name="besoin" value="audit"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#bouclier"/></svg>Audit de sécurité</label>
-                <label class="chip"><input type="radio" name="besoin" value="wordpress"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#wordpress"/></svg>Site WordPress</label>
-                <label class="chip"><input type="radio" name="besoin" value="hebergement"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#serveur"/></svg>Hébergement</label>
-                <label class="chip"><input type="radio" name="besoin" value="autre"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg>Autre</label>
+          <div class="wizard" id="demande" hidden>
+            <progress class="wizard__bar" max="5" value="1" aria-hidden="true"></progress>
+            <p class="wizard__progress"></p>
+            <fieldset class="wizard__step" data-step="besoin" tabindex="-1">
+              <legend>De quoi avez-vous besoin&nbsp;?</legend>
+              <div class="wizard__choices">
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="outil" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#marteau"/></svg>Un outil sur mesure</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="audit" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#bouclier"/></svg>Un audit de sécurité</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="wordpress" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#wordpress"/></svg>Un site WordPress</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="hebergement" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#serveur"/></svg>De l’hébergement sécurisé</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="autre" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg>Autre chose</button>
               </div>
             </fieldset>
-            <div class="form__field">
-              <label for="demande-message">Votre message</label>
-              <p class="form__hint" id="demande-message-hint">Votre activité, le problème à résoudre, la date souhaitée.</p>
-              <textarea id="demande-message" rows="4" required data-hint="demande-message-hint" aria-describedby="demande-message-hint"></textarea>
-              <p class="form__error" id="demande-message-error" hidden>Écrivez quelques mots sur votre besoin.</p>
+            <fieldset class="wizard__step" data-step="outil" tabindex="-1" hidden>
+              <legend>Où en êtes-vous&nbsp;?</legend>
+              <div class="wizard__choices">
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="idee" aria-pressed="false">Ce n’est qu’une idée</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="clair" aria-pressed="false">Le besoin est clair, sans outil encore</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="existant" aria-pressed="false">Un outil existe, à refaire ou à améliorer</button>
+              </div>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="audit" tabindex="-1" hidden>
+              <legend>Que faut-il tester&nbsp;? <span class="wizard__hint">Plusieurs choix possibles.</span></legend>
+              <div class="wizard__choices">
+                <label class="wizard__check"><input type="checkbox" value="Applications web et API"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#web"/></svg>Applications web et API</label>
+                <label class="wizard__check"><input type="checkbox" value="Applications mobiles"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#mobile"/></svg>Applications mobiles</label>
+                <label class="wizard__check"><input type="checkbox" value="Infrastructure exposée sur Internet"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nuage"/></svg>Infrastructure exposée sur Internet</label>
+                <label class="wizard__check"><input type="checkbox" value="Réseau interne et Active Directory"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#reseau"/></svg>Réseau interne et Active Directory</label>
+                <label class="wizard__check"><input type="checkbox" value="Configuration du cloud et des postes"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#poste"/></svg>Configuration du cloud et des postes</label>
+                <label class="wizard__check"><input type="checkbox" value="Je ne sais pas encore" data-unsure> Je ne sais pas encore</label>
+              </div>
+              <button class="btn btn--primary wizard__next" type="button">Continuer</button>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="domaine" tabindex="-1" hidden>
+              <legend>Avez-vous déjà un nom de domaine&nbsp;?</legend>
+              <div class="wizard__choices">
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="oui" aria-pressed="false">Oui</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="non" aria-pressed="false">Non</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="nsp" aria-pressed="false">Je ne sais pas</button>
+              </div>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="echeance" tabindex="-1" hidden>
+              <legend>Pour quand&nbsp;?</legend>
+              <div class="wizard__choices">
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="vite" aria-pressed="false">Dès que possible</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="1-3" aria-pressed="false">Dans 1 à 3 mois</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="tard" aria-pressed="false">Plus tard</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="libre" aria-pressed="false">Pas de date fixe</button>
+              </div>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="contexte" tabindex="-1" hidden>
+              <legend><span id="wizard-q-contexte">Votre contexte en quelques mots</span></legend>
+              <p class="wizard__hint" id="wizard-hint">Facultatif. Par exemple&nbsp;: club de 200 adhérents, inscriptions gérées sur papier.</p>
+              <textarea id="wizard-contexte" rows="3" aria-labelledby="wizard-q-contexte" aria-describedby="wizard-hint wizard-count"></textarea>
+              <p class="wizard__count" id="wizard-count"></p>
+              <button class="btn btn--primary wizard__next" type="button">Continuer</button>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <fieldset class="wizard__step" data-step="coordonnees" tabindex="-1" hidden>
+              <legend>Où puis-je vous répondre&nbsp;?</legend>
+              <div class="wizard__field">
+                <label for="wizard-email">Votre e-mail</label>
+                <input id="wizard-email" type="email" autocomplete="email" inputmode="email" required>
+                <p class="wizard__error" id="wizard-email-error" hidden>Indiquez une adresse e-mail valide pour que je puisse vous répondre.</p>
+              </div>
+              <div class="wizard__field">
+                <label for="wizard-name">Votre nom <span class="wizard__optional">(facultatif)</span></label>
+                <input id="wizard-name" type="text" autocomplete="name" maxlength="100">
+              </div>
+              <div class="wizard__trap" aria-hidden="true">
+                <label for="wizard-hp">Laisser ce champ vide</label>
+                <input id="wizard-hp" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <details class="wizard__recap">
+                <summary>Relire ma demande</summary>
+                <pre class="wizard__preview"></pre>
+              </details>
+              <div class="actions">
+                <button class="btn btn--primary wizard__send" type="button">Envoyer ma demande</button>
+              </div>
+              <p class="wizard__status" role="status"></p>
+              <p class="wizard__fallback">Ou&nbsp;: <a class="wizard__mailto" href="#demande">préparer un e&#8209;mail</a> ou <button class="wizard__copy" type="button">copier la demande</button>.</p>
+              <p class="wizard__privacy">Transmise par e-mail, jamais conservée par le site. <a href="mentions-legales.html#donnees" target="_blank" rel="noopener">En savoir plus (nouvel onglet)</a>.</p>
+              <button class="wizard__back" type="button">Retour</button>
+            </fieldset>
+            <div class="wizard__done" role="status" tabindex="-1" hidden>
+              <p class="wizard__done-title">Merci, votre demande est envoyée.</p>
+              <p>Je vous réponds sous 3&nbsp;jours ouvrés à l’adresse indiquée.</p>
             </div>
-            <div class="form__field">
-              <label for="demande-email">Votre e-mail</label>
-              <input id="demande-email" type="email" autocomplete="email" inputmode="email" required>
-              <p class="form__error" id="demande-email-error" hidden>Indiquez une adresse e-mail valide.</p>
-            </div>
-            <div class="form__trap" aria-hidden="true">
-              <label for="demande-hp">Laisser ce champ vide</label>
-              <input id="demande-hp" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <button class="btn btn--primary form__send" type="submit">Envoyer</button>
-            <p class="form__status" role="status"></p>
-            <p class="form__fallback" hidden><a class="form__mailto" href="mailto:contact@gabin-simond.fr">Envoyer depuis ma messagerie</a> <button class="form__copy" type="button">Copier ma demande</button></p>
-            <p class="form__privacy">Transmis par e-mail, jamais conservé par le site. <a href="mentions-legales.html#donnees" target="_blank" rel="noopener">En savoir plus (nouvel onglet)</a></p>
-          </form>
-          <div class="form form__done" tabindex="-1" hidden>
-            <p class="form__done-title">Merci, votre demande est envoyée.</p>
-            <p>Je vous réponds sous 3&nbsp;jours ouvrés.</p>
           </div>
         </div>
       </div>
