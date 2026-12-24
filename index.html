@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="style.css?v=30">
   <script src="theme.js"></script>
   <script type="module" src="contact.js?v=30"></script>
+  <script type="module" src="motion.js?v=30"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -98,7 +99,7 @@
         </div>
         <div class="method">
           <h3 id="t-methode">Comment se déroule une mission</h3>
-          <ol class="flow" role="list" aria-labelledby="t-methode">
+          <ol class="flow" data-scene role="list" aria-labelledby="t-methode">
             <li class="flow__step">
               <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg></span>
               <h4>Comprendre</h4>
@@ -289,7 +290,7 @@
         </div>
         <div class="method">
           <h3 id="t-audit-etapes">Comment ça se passe</h3>
-          <ol class="flow" role="list" aria-labelledby="t-audit-etapes">
+          <ol class="flow" data-scene role="list" aria-labelledby="t-audit-etapes">
             <li class="flow__step">
               <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg></span>
               <h4>Cadrage</h4>
@@ -319,7 +320,7 @@
         </div>
         <div class="method">
           <h3 id="t-extrait">Un exemple de faille</h3>
-          <article class="finding" aria-labelledby="t-extrait">
+          <article class="finding" data-scene aria-labelledby="t-extrait">
             <div class="finding__text">
               <p class="finding__note">Exemple inventé, boutique en ligne fictive</p>
               <h4>Un client peut lire et modifier la commande d’un autre</h4>

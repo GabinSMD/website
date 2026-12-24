@@ -302,6 +302,10 @@ strong { font-weight: 600; color: var(--ink); }
   position: relative; grid-column: span 3; display: flex; flex-direction: column; overflow: hidden;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--logo-lg); box-shadow: var(--shadow-2);
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project { transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+  .project:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); }
+}
 .project:target { border-color: var(--blue-text); box-shadow: 0 0 0 2px var(--blue-text); }
 .project h3 { font-size: 1.25rem; }
 .project--more { grid-column: span 2; }
@@ -478,7 +482,7 @@ strong { font-weight: 600; color: var(--ink); }
 .legal .legal__back { margin-block-start: 2.5rem; }
 @media (max-width: 34rem) { .legal__list div { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- Motion: one load sequence ---------- */
+/* ---------- Motion: the page load, the diagrams, the questions ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .hero__text > * { animation: rise 0.6s var(--ease) both; }
   .hero__text > :nth-child(2) { animation-delay: 0.06s; }
@@ -486,6 +490,33 @@ strong { font-weight: 600; color: var(--ink); }
   .hero__text > :nth-child(4) { animation-delay: 0.18s; }
   .hero__stage { animation: rise 0.8s var(--ease) 0.15s both; }
 }
+/* Diagrams play once, when motion.js sees them arrive. Until then they wait on their first frame. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scene *, .scene *::before, .scene *::after { animation-fill-mode: both; animation-timing-function: var(--ease); }
+  .scene:not(.is-playing) *, .scene:not(.is-playing) *::before, .scene:not(.is-playing) *::after { animation-play-state: paused; }
+  .scene { --beat: 0.45s; }
+  .scene .flow__step:nth-child(1) { --at: 0; } .scene .flow__step:nth-child(2) { --at: 1; } .scene .flow__step:nth-child(3) { --at: 2; }
+  .scene .flow__step:nth-child(4) { --at: 3; } .scene .flow__step:nth-child(5) { --at: 4; }
+  .scene .flow__dot { animation-name: light-up; animation-duration: 0.5s; animation-delay: calc(var(--at) * var(--beat)); }
+  .scene .flow__step + .flow__step::before { animation-name: draw; animation-duration: var(--beat); animation-delay: calc((var(--at) - 0.6) * var(--beat)); }
+  @media (max-width: 46rem) { .scene .flow__step + .flow__step::before { animation-name: draw-down; } }
+  /* The leak: Alice opens her order, then someone else's; the severity and the fix follow */
+  .scene .leak__line { position: relative; animation-name: draw; animation-duration: 0.6s; animation-delay: 0.3s; }
+  .scene .leak__line--bad { animation-delay: 1.4s; }
+  .scene .leak__what { animation-name: answer; animation-duration: 0.45s; animation-delay: 0.85s; }
+  .scene .leak__what--bad { animation-name: alert; animation-delay: 1.95s; }
+  .scene .leak__what--bad .ico { animation-name: light-up-icon; animation-duration: 0.45s; animation-delay: 1.95s; }
+  .scene .scale .is-on { animation-name: level; animation-duration: 0.4s; animation-delay: 2.3s; }
+  .scene .finding__fix .ico { animation-name: light-up-icon; animation-duration: 0.5s; animation-delay: 2.8s; }
+  .wizard__step { animation: rise 0.35s var(--ease); }
+}
+@keyframes light-up { from { background: var(--line); color: var(--ink-3); transform: scale(0.8); } 60% { transform: scale(1.08); } }
+@keyframes light-up-icon { from { color: var(--ink-3); transform: scale(0.6); } 60% { transform: scale(1.2); } }
+@keyframes draw { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px 0 -4px 0); } }
+@keyframes draw-down { from { clip-path: inset(0 -4px 100% -4px); } to { clip-path: inset(0 -4px 0 -4px); } }
+@keyframes answer { 50% { transform: scale(1.05); } }
+@keyframes alert { from { border-color: var(--line-strong); } 50% { transform: scale(1.06); } }
+@keyframes level { from { border-color: var(--line-strong); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
