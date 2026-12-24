@@ -24,9 +24,10 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=30">
   <script src="theme.js"></script>
-  <script type="module" src="contact.js?v=25"></script>
+  <script type="module" src="contact.js?v=30"></script>
+  <script type="module" src="motion.js?v=30"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -71,12 +72,11 @@
       <div class="wrap hero__in">
         <div class="hero__text">
           <h1>Votre problématique, une réponse sur mesure.</h1>
-          <p class="hero__lead"><strong>Gabin Simond</strong>, ingénieur cybersécurité et consultant intégration. Je pars de votre métier, puis je construis, je sécurise et j’héberge l’outil qui y répond, en indépendant.</p>
+          <p class="hero__lead"><strong>Gabin Simond</strong>, ingénieur cybersécurité et consultant intégration. Je construis, je sécurise et j’héberge l’outil qu’il vous faut.</p>
           <div class="actions">
             <a class="btn btn--primary" href="#contact">Parlons de votre besoin</a>
             <a class="btn btn--ghost" href="#audit">Audit de sécurité</a>
           </div>
-          <p class="hero__more">Comprendre, cadrer, construire, mettre en ligne&nbsp;: <a href="#t-methode">comment se déroule une mission</a>.</p>
         </div>
         <figure class="hero__stage">
           <a class="frame" href="#p-dansio" tabindex="-1" aria-hidden="true">
@@ -95,26 +95,30 @@
       <div class="wrap">
         <div class="offer">
           <h2 id="t-sur-mesure">Un outil sur mesure pour votre métier</h2>
-          <p>Consultant intégration, j’ai une double vision&nbsp;: le produit et le métier d’un côté, la solution technique de l’autre. Je pars de votre besoin et je construis l’application qui y répond, web ou mobile, utilisable hors-ligne s’il le faut.</p>
+          <p>Une application web ou mobile, conçue à partir de votre besoin. Hors-ligne s’il le faut.</p>
         </div>
         <div class="method">
           <h3 id="t-methode">Comment se déroule une mission</h3>
-          <ol class="steps" role="list" aria-labelledby="t-methode">
-            <li class="step">
+          <ol class="flow" data-scene role="list" aria-labelledby="t-methode">
+            <li class="flow__step">
+              <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg></span>
               <h4>Comprendre</h4>
-              <p>Votre métier, vos contraintes, le problème à résoudre.</p>
+              <p>Votre métier et le problème</p>
             </li>
-            <li class="step">
+            <li class="flow__step">
+              <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#devis"/></svg></span>
               <h4>Cadrer</h4>
-              <p>La solution proposée et un devis.</p>
+              <p>Une solution et un devis</p>
             </li>
-            <li class="step">
-              <h4>Construire et sécuriser</h4>
-              <p>L’outil, avec la sécurité intégrée dès le départ.</p>
+            <li class="flow__step">
+              <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#marteau"/></svg></span>
+              <h4>Construire</h4>
+              <p>La sécurité dès le départ</p>
             </li>
-            <li class="step">
-              <h4>Mettre en ligne et documenter</h4>
-              <p>Hébergement, documentation, prise en main.</p>
+            <li class="flow__step">
+              <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#fusee"/></svg></span>
+              <h4>Mettre en ligne</h4>
+              <p>Hébergement et prise en main</p>
             </li>
           </ol>
         </div>
@@ -129,7 +133,7 @@
       <div class="wrap">
         <div class="head">
           <h2 id="t-projets">Projets</h2>
-          <p>Chacun est parti d’un besoin concret. Ils sont en ligne, vous pouvez les ouvrir. Dansio, DentiSync et Treizéro ont une démo, sans compte à créer.</p>
+          <p>Tous en ligne. Dansio, DentiSync et Treizéro ont une démo, sans compte à créer.</p>
         </div>
         <ul class="projects">
           <li class="project project--lead" id="p-dansio">
@@ -141,7 +145,7 @@
             </div>
             <div class="project__body">
               <h3>Dansio</h3>
-              <p class="project__desc">Le logiciel de gestion des écoles de danse, clubs et associations&nbsp;: inscription complète au comptoir, forfaits et réductions calculés, encaissements, préparation des factures et relevés des professeurs. Hébergé en France, prêt pour la facture électronique 2027.</p>
+              <p class="project__desc">La gestion d’une école de danse, de l’inscription à la facture.</p>
               <ul class="tags"><li>Écoles de danse</li><li>Facture électronique</li><li>Hébergé en France</li></ul>
               <ul class="project__links"><li><a href="https://dansio.gabin-simond.fr/demo" rel="noopener">Essayer la démo<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://dansio.gabin-simond.fr/" rel="noopener">Ouvrir le site<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
             </div>
@@ -149,14 +153,14 @@
           <li class="project" id="p-dentisync">
             <div class="project__shot">
               <picture>
-              <source type="image/webp" srcset="images/screens/dentisync-720.webp 720w, images/screens/dentisync-1440.webp 1440w" sizes="(max-width: 48rem) calc(100vw - 4rem), (max-width: 77rem) 50vw, 568px">
-              <img src="images/screens/dentisync.jpg" width="1440" height="900" alt="Capture d’écran du site DentiSync" loading="lazy">
+              <source type="image/webp" srcset="images/screens/dentisync-accueil-720.webp 720w, images/screens/dentisync-accueil-1440.webp 1440w" sizes="(max-width: 48rem) calc(100vw - 4rem), (max-width: 77rem) 50vw, 568px">
+              <img src="images/screens/dentisync-accueil.jpg" width="1440" height="900" alt="Capture d’écran du site DentiSync" loading="lazy">
             </picture>
             </div>
             <div class="project__body">
               <h3>DentiSync</h3>
-              <p class="project__desc">Le suivi des commandes de prothèses entre le cabinet dentaire et le laboratoire&nbsp;: chacun voit l’étape en cours, l’essayage se valide à l’écran et le lot saisi par le laboratoire alimente la déclaration de conformité. En développement, démo avec des patients fictifs.</p>
-              <ul class="tags"><li>Cabinets et laboratoires</li><li>Tablette et ordinateur</li><li>NestJS</li><li>React</li></ul>
+              <p class="project__desc">Le suivi des prothèses entre le cabinet dentaire et le laboratoire. En développement, démo avec des patients fictifs.</p>
+              <ul class="tags"><li>Tablette et ordinateur</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nestjs"/></svg>NestJS</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#react"/></svg>React</li></ul>
               <ul class="project__links"><li><a href="https://dentisync.gabin-simond.fr/demo" rel="noopener">Essayer la démo<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://dentisync.gabin-simond.fr/" rel="noopener">Ouvrir le site<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
             </div>
           </li>
@@ -169,8 +173,8 @@
             </div>
             <div class="project__body">
               <h3>Treizéro</h3>
-              <p class="project__desc">Gestion de concours de pétanque avec un mode hors-ligne complet&nbsp;: tirages, poules, tableaux et scores fonctionnent sans réseau au boulodrome, puis se synchronisent.</p>
-              <ul class="tags"><li>SaaS multi-clubs</li><li>TypeScript</li><li>PWA</li><li>Hors-ligne</li></ul>
+              <p class="project__desc">Les concours de pétanque, du tirage à la finale, même sans réseau.</p>
+              <ul class="tags"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#typescript"/></svg>TypeScript</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#pwa"/></svg>PWA</li><li>Hors-ligne</li></ul>
               <ul class="project__links"><li><a href="https://treizero.gabin-simond.fr/demo" rel="noopener">Essayer la démo<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://treizero.gabin-simond.fr/" rel="noopener">Ouvrir l’app<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/GabinSMD/treizero" rel="noopener">Code<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
             </div>
           </li>
@@ -183,8 +187,8 @@
             </div>
             <div class="project__body">
               <h3>Bolduc</h3>
-              <p class="project__desc">Des listes de cadeaux à partager par un simple lien&nbsp;: les proches se répartissent les cadeaux, et la personne gâtée ne voit pas les réservations. Le prix des produits est relevé chaque jour, quand la boutique le permet, pour acheter au bon moment.</p>
-              <ul class="tags"><li>Gratuit, sans publicité</li><li>TypeScript</li><li>Next.js</li><li>Auto-hébergé</li></ul>
+              <p class="project__desc">Des listes de cadeaux à partager par un lien, sans gâcher la surprise.</p>
+              <ul class="tags"><li>Gratuit, sans publicité</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#typescript"/></svg>TypeScript</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nextdotjs"/></svg>Next.js</li></ul>
               <ul class="project__links"><li><a href="https://bolduc.gabin-simond.fr/" rel="noopener">Ouvrir le site<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://bolduc.gabin-simond.fr/inscription" rel="noopener">Créer un compte<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
             </div>
           </li>
@@ -197,8 +201,8 @@
             </div>
             <div class="project__body">
               <h3>FFD Connect</h3>
-              <p class="project__desc">Danse sportive sur iPhone et Android, en bêta ouverte&nbsp;: licence consultable sans réseau, programme des compétitions, musique d’entraînement. Non affiliée à la Fédération Française de Danse.</p>
-              <ul class="tags"><li>iOS</li><li>Android</li><li>Bêta ouverte</li></ul>
+              <p class="project__desc">Licence, compétitions et musique de danse sportive dans la poche. Non affiliée à la Fédération Française de Danse.</p>
+              <ul class="tags"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#ios"/></svg>iOS</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#android"/></svg>Android</li><li>Bêta ouverte</li></ul>
               <ul class="project__links"><li><a href="https://ffd.gabin-simond.fr" rel="noopener">Ouvrir le site<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
             </div>
           </li>
@@ -211,22 +215,22 @@
             </div>
             <div class="project__body">
               <h3>StreamBox</h3>
-              <p class="project__desc">Une boîte à outils gratuite pour streamers&nbsp;: chat multi-plateformes, alertes, objectifs, sondages, giveaways, timer de subathon, en overlays OBS, sans rien installer.</p>
-              <ul class="tags"><li>Open source</li><li>OBS</li></ul>
+              <p class="project__desc">La boîte à outils gratuite des streamers, sans rien installer.</p>
+              <ul class="tags"><li>Open source</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#obsstudio"/></svg>OBS</li></ul>
               <ul class="project__links"><li><a href="https://streambox.gabin-simond.fr/" rel="noopener">Ouvrir le site<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://streambox.gabin-simond.fr/compte.html" rel="noopener">Se connecter<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/GabinSMD/StreamBox" rel="noopener">Code<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
             </div>
           </li>
           <li class="project project--more" id="p-scrutateur">
             <div class="project__shot">
               <picture>
-              <source type="image/webp" srcset="images/screens/scrutateur-720.webp 720w, images/screens/scrutateur-1440.webp 1440w" sizes="(max-width: 64rem) 1px, (max-width: 77rem) 33vw, 370px">
-              <img src="images/screens/scrutateur.jpg" width="1440" height="900" alt="Capture d’écran de l’application Scrutateur" loading="lazy">
+              <source type="image/webp" srcset="images/screens/scrutateur-mobile-720.webp 720w, images/screens/scrutateur-mobile-1440.webp 1440w" sizes="(max-width: 64rem) 1px, (max-width: 77rem) 33vw, 370px">
+              <img src="images/screens/scrutateur-mobile.jpg" width="1440" height="900" alt="Un exercice guidé dans Scrutateur, affiché sur un téléphone" loading="lazy">
             </picture>
             </div>
             <div class="project__body">
               <h3>Scrutateur</h3>
-              <p class="project__desc">L’entraînement à la formation de scrutateur en danse sportive&nbsp;: exercices guidés sur le Skating System, QCM, révision espacée, feuilles de juges à contrôler, compétition complète et examen blanc.</p>
-              <ul class="tags"><li>Danse sportive</li><li>JavaScript</li><li>PWA</li><li>Cloudflare Workers</li></ul>
+              <p class="project__desc">La web app mobile pour s’entraîner à devenir scrutateur en danse sportive.</p>
+              <ul class="tags"><li>Web app mobile</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#javascript"/></svg>JavaScript</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#cloudflareworkers"/></svg>Cloudflare Workers</li></ul>
               <ul class="project__links"><li><a href="https://scrutateur.gabin-simond.fr/" rel="noopener">Ouvrir l’app<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
             </div>
           </li>
@@ -239,8 +243,8 @@
             </div>
             <div class="project__body">
               <h3>Documentation Homelab</h3>
-              <p class="project__desc">Le journal de bord public de mon homelab&nbsp;: architecture, services auto-hébergés, durcissement, observabilité et runbooks, de quoi tout reconstruire de zéro.</p>
-              <ul class="tags"><li>Proxmox</li><li>Docker</li><li>Docusaurus</li></ul>
+              <p class="project__desc">Le journal de bord public de mon homelab, pour tout reconstruire de zéro.</p>
+              <ul class="tags"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#proxmox"/></svg>Proxmox</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#docker"/></svg>Docker</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#docusaurus"/></svg>Docusaurus</li></ul>
               <ul class="project__links"><li><a href="https://homelab.gabin-simond.fr" rel="noopener">Lire la doc<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/GabinSMD/homelab-doc" rel="noopener">Code<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
             </div>
           </li>
@@ -252,64 +256,93 @@
       <div class="wrap">
         <div class="offer">
           <h2 id="t-audit">Audit de sécurité et test d’intrusion</h2>
-          <p>Vous voulez savoir ce qu’un attaquant pourrait faire sur votre site, votre application ou votre réseau&nbsp;? Je le teste, dans un cadre écrit et signé, puis je vous explique ce que j’ai trouvé et comment le corriger.</p>
+          <p>Je teste ce qu’un attaquant pourrait faire chez vous, puis je vous montre comment le corriger.</p>
         </div>
-        <div class="also">
+        <div class="method">
           <h3 id="t-perimetre">Ce que je teste</h3>
-          <ul class="tags also__list" role="list" aria-labelledby="t-perimetre">
-            <li>Applications web et API</li>
-            <li>Applications mobiles</li>
-            <li>Infrastructure exposée sur Internet</li>
-            <li>Réseau interne et Active Directory</li>
-            <li>Configuration du cloud et des postes</li>
+          <ul class="scope" role="list" aria-labelledby="t-perimetre">
+            <li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#web"/></svg>Applications web et API</li>
+            <li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#mobile"/></svg>Applications mobiles</li>
+            <li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nuage"/></svg>Infrastructure exposée sur Internet</li>
+            <li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#reseau"/></svg>Réseau interne et Active Directory</li>
+            <li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#poste"/></svg>Configuration du cloud et des postes</li>
           </ul>
         </div>
-        <div class="also">
-          <h3>Trois approches, selon ce que vous voulez savoir</h3>
-          <div class="also__list">
-            <details class="also__row approach">
-              <summary>Boîte noire</summary>
-              <p>Je pars de zéro, comme un attaquant extérieur. Réaliste, mais moins exhaustif.</p>
-            </details>
-            <details class="also__row approach">
-              <summary>Boîte grise</summary>
-              <p>Je dispose d’un compte utilisateur. C’est le meilleur rapport entre réalisme et couverture, et le choix le plus courant.</p>
-            </details>
-            <details class="also__row approach">
-              <summary>Boîte blanche</summary>
-              <p>J’ai accès au code et à la configuration. C’est l’approche la plus complète, pour un audit en profondeur.</p>
-            </details>
-          </div>
+        <div class="method">
+          <h3 id="t-approches">Trois approches, selon ce que je sais au départ</h3>
+          <ul class="boxes" role="list" aria-labelledby="t-approches">
+            <li class="box box--noire">
+              <span class="box__cube" aria-hidden="true"></span>
+              <h4>Boîte noire</h4>
+              <p>Rien, comme un attaquant extérieur</p>
+            </li>
+            <li class="box box--grise">
+              <span class="box__cube" aria-hidden="true"></span>
+              <h4>Boîte grise</h4>
+              <p>Un compte utilisateur, le choix courant</p>
+            </li>
+            <li class="box box--blanche">
+              <span class="box__cube" aria-hidden="true"></span>
+              <h4>Boîte blanche</h4>
+              <p>Le code et la configuration, le plus complet</p>
+            </li>
+          </ul>
         </div>
         <div class="method">
           <h3 id="t-audit-etapes">Comment ça se passe</h3>
-          <ol class="steps steps--5" role="list" aria-labelledby="t-audit-etapes">
-            <li class="step">
+          <ol class="flow" data-scene role="list" aria-labelledby="t-audit-etapes">
+            <li class="flow__step">
+              <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg></span>
               <h4>Cadrage</h4>
-              <p>Vous remplissez un court questionnaire, puis nous en parlons 30&nbsp;minutes.</p>
+              <p>Un questionnaire, 30&nbsp;minutes d’échange</p>
             </li>
-            <li class="step">
-              <h4>Devis et autorisation</h4>
-              <p>Vous recevez une proposition chiffrée, puis une lettre d’autorisation fixe le périmètre exact et les dates. Aucun test ne commence sans elle.</p>
+            <li class="flow__step">
+              <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#signature"/></svg></span>
+              <h4>Autorisation</h4>
+              <p>Un devis et une lettre signée</p>
             </li>
-            <li class="step">
+            <li class="flow__step">
+              <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#cible"/></svg></span>
               <h4>Tests</h4>
-              <p>Ils sont menés aux dates convenues, sans interrompre votre activité. Une faille critique vous est signalée tout de suite.</p>
+              <p>Aux dates convenues, sans interrompre votre activité</p>
             </li>
-            <li class="step">
-              <h4>Rapport et restitution</h4>
-              <p>Vous recevez une synthèse pour la direction et le détail technique de chaque faille, avec sa gravité et la correction proposée. Nous en parlons ensemble.</p>
+            <li class="flow__step">
+              <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#rapport"/></svg></span>
+              <h4>Rapport</h4>
+              <p>Une synthèse et chaque correction</p>
             </li>
-            <li class="step">
-              <h4>Contre-audit (option)</h4>
-              <p>Je vérifie que les corrections fonctionnent.</p>
+            <li class="flow__step">
+              <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#boucle"/></svg></span>
+              <h4>Contre-audit</h4>
+              <p>En option, pour vérifier</p>
             </li>
           </ol>
         </div>
+        <div class="method">
+          <h3 id="t-extrait">Un exemple de faille</h3>
+          <article class="finding" data-scene aria-labelledby="t-extrait">
+            <div class="finding__text">
+              <p class="finding__note">Exemple inventé, boutique en ligne fictive</p>
+              <h4>Un client peut lire et modifier la commande d’un autre</h4>
+              <ul class="scale" role="list" aria-label="Gravité">
+                <li>Faible</li><li>Moyenne</li><li class="is-on"><strong>Élevée</strong><span> 8,1 sur 10</span></li><li>Critique</li>
+              </ul>
+              <p class="finding__fix"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#bouclier"/></svg><span><strong>Correction</strong> Vérifier que la commande appartient bien au compte connecté.</span></p>
+            </div>
+            <div class="leak" role="img" aria-label="Schéma : Alice, connectée à son compte, accède à sa commande, ce qui est normal, mais aussi celle de Bruno, ce qui est la faille.">
+              <span class="leak__who"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#personne"/></svg>Alice</span>
+              <span class="leak__line"></span>
+              <span class="leak__what"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#colis"/></svg><span>Sa commande<small>Normal</small></span></span>
+              <span class="leak__line leak__line--bad"></span>
+              <span class="leak__what leak__what--bad"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#alerte"/></svg><span>Celle de Bruno<small>La faille</small></span></span>
+            </div>
+          </article>
+        </div>
         <ul class="audit__trust" role="list">
-          <li>Ingénieur diplômé en cybersécurité, formation labellisée SecNumEdu par l’ANSSI</li>
+          <li>Aucun test sans votre autorisation écrite</li>
+          <li>Une faille critique signalée tout de suite</li>
           <li>Accord de confidentialité sur demande</li>
-          <li>Les données consultées pendant les tests ne sont ni conservées ni réutilisées</li>
+          <li>Vos données ni conservées ni réutilisées</li>
         </ul>
         <div class="actions offer__cta">
           <a class="btn btn--primary" href="mailto:contact@gabin-simond.fr?subject=Audit%20de%20s%C3%A9curit%C3%A9%20%E2%80%93%20questionnaire%20de%20cadrage" data-wizard-start="audit">Décrire mon besoin d’audit</a>
@@ -319,18 +352,18 @@
 
     <section class="section section--wash" id="services" aria-labelledby="t-services">
       <div class="wrap">
-        <div class="also">
+        <div class="services">
           <h2 id="t-services">Autres services</h2>
-          <dl class="also__list">
-            <div class="also__row">
-              <dt>Sites WordPress clés en main</dt>
-              <dd>Installation, sécurisation, sauvegardes automatiques, nom de domaine et&nbsp;hébergement.</dd>
-            </div>
-            <div class="also__row">
-              <dt>Sécurité et hébergement</dt>
-              <dd>La sécurité intégrée au pipeline et des services auto-hébergés sous Docker, documentés, comme sur <a href="#p-homelab">mon homelab</a>.</dd>
-            </div>
-          </dl>
+          <div class="service">
+            <svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#wordpress"/></svg>
+            <h3>Sites WordPress clés en main</h3>
+            <p>Du nom de domaine aux sauvegardes.</p>
+          </div>
+          <div class="service">
+            <svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#serveur"/></svg>
+            <h3>Sécurité et hébergement</h3>
+            <p>Vos services sous Docker, documentés, comme sur <a href="#p-homelab">mon homelab</a>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -341,98 +374,126 @@
       <div class="wrap profil">
         <div class="profil__text">
           <h2 id="t-profil">Profil</h2>
-          <p class="profil__lead">Ingénieur du numérique spécialisé en <strong>cybersécurité</strong>, basé en France. J’aime comprendre comment les choses fonctionnent, puis les reconstruire à ma façon.</p>
+          <p class="profil__lead">Ingénieur du numérique spécialisé en <strong>cybersécurité</strong>, basé en France.</p>
         </div>
         <dl class="facts">
           <div class="fact">
-            <dt>Aujourd’hui</dt>
-            <dd>Consultant intégration, entre le produit, le métier et la solution technique. Développeur indépendant en parallèle.</dd>
+            <dt><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#metier"/></svg>Aujourd’hui</dt>
+            <dd>Consultant intégration et développeur indépendant.</dd>
           </div>
           <div class="fact">
-            <dt>Formation</dt>
-            <dd>Diplôme d’ingénieur du numérique, spécialité cybersécurité. Formation labellisée SecNumEdu par l’ANSSI.</dd>
+            <dt><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#diplome"/></svg>Formation</dt>
+            <dd>Diplôme d’ingénieur, formation labellisée SecNumEdu par l’ANSSI.</dd>
           </div>
           <div class="fact">
-            <dt>Homelab</dt>
-            <dd>Des ZimaBoard et un Raspberry Pi 4, du Docker, toute ma stack à la maison, et une <a href="#p-homelab">documentation publique</a> pour tout&nbsp;reconstruire.</dd>
+            <dt><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#maison"/></svg>Homelab</dt>
+            <dd>Toute ma stack à la maison, <a href="#p-homelab">documentée en public</a>.</dd>
           </div>
         </dl>
         <div class="tools" id="outils">
           <h3>Outils</h3>
           <dl class="toolrows">
             <div class="toolrow">
-              <dt>Sécurité et DevSecOps</dt>
-              <dd>Authelia, CrowdSec, Fail2ban, Vaultwarden, SOPS + age, YubiKey, Trivy, Gitleaks, CodeQL, Renovate, Restic</dd>
+              <dt>Web et mobile</dt>
+              <dd>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#typescript"/></svg>TypeScript</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#react"/></svg>React</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nextdotjs"/></svg>Next.js</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#tailwindcss"/></svg>Tailwind CSS</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#vite"/></svg>Vite</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#pwa"/></svg>PWA</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#expo"/></svg>Expo</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nodedotjs"/></svg>Node.js</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nestjs"/></svg>NestJS</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#fastify"/></svg>Fastify</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#bun"/></svg>Bun</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#cloudflareworkers"/></svg>Cloudflare Workers</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#claude"/></svg>Claude</li></ul>
+              </dd>
+            </div>
+            <div class="toolrow">
+              <dt>Données et tests</dt>
+              <dd>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#postgresql"/></svg>PostgreSQL</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#redis"/></svg>Redis</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#sqlite"/></svg>SQLite</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#prisma"/></svg>Prisma</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#drizzle"/></svg>Drizzle</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#vitest"/></svg>Vitest</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#jest"/></svg>Jest</li></ul>
+                <p class="logos__more">Aussi&nbsp;: Playwright</p>
+              </dd>
+            </div>
+            <div class="toolrow">
+              <dt>Autres langages</dt>
+              <dd>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#python"/></svg>Python</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#kotlin"/></svg>Kotlin</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#openjdk"/></svg>Java</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#gnubash"/></svg>Bash</li></ul>
+              </dd>
             </div>
             <div class="toolrow">
               <dt>Infra et hébergement</dt>
-              <dd>Proxmox, Docker, Debian, Traefik, Caddy, Tailscale, Cloudflare, Terraform, Ansible, Forgejo, Grafana, Prometheus, Loki, GitHub Actions</dd>
+              <dd>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#proxmox"/></svg>Proxmox</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#docker"/></svg>Docker</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#debian"/></svg>Debian</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#traefikproxy"/></svg>Traefik</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#caddy"/></svg>Caddy</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#tailscale"/></svg>Tailscale</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#adguard"/></svg>AdGuard</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#cloudflare"/></svg>Cloudflare</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#terraform"/></svg>Terraform</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#opentofu"/></svg>OpenTofu</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#ansible"/></svg>Ansible</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#forgejo"/></svg>Forgejo</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#grafana"/></svg>Grafana</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#prometheus"/></svg>Prometheus</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#githubactions"/></svg>GitHub Actions</li></ul>
+                <p class="logos__more">Aussi&nbsp;: Loki</p>
+              </dd>
             </div>
             <div class="toolrow">
-              <dt>Développement</dt>
-              <dd>TypeScript, React, Vite, PWA, Node.js, Fastify, Bun, Vitest, Cloudflare Workers, PostgreSQL, Redis, Bash</dd>
+              <dt>Sécurité</dt>
+              <dd>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#authelia"/></svg>Authelia</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#vaultwarden"/></svg>Vaultwarden</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#yubico"/></svg>YubiKey</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#trivy"/></svg>Trivy</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#renovate"/></svg>Renovate</li></ul>
+                <p class="logos__more">Aussi&nbsp;: CrowdSec, Fail2ban, SOPS + age, Gitleaks, CodeQL, Restic</p>
+              </dd>
             </div>
           </dl>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact" aria-labelledby="t-contact">
+    <section class="section section--wash" id="contact" aria-labelledby="t-contact">
       <div class="wrap">
         <div class="contact">
-          <svg class="contact__logo" viewBox="0 0 256 262" aria-hidden="true"><path d="M46 0H256V46H46V153H0V46A46 46 0 0 1 46 0ZM101 107H256V216A46 46 0 0 1 210 262H0V217H210V153H101Z"/></svg>
-          <h2 id="t-contact">Parlons de votre besoin.</h2>
-          <p class="contact__lead">Dites-m’en un peu plus sur votre projet&nbsp;: je vous réponds sous 3&nbsp;jours ouvrés. Le premier échange est gratuit.</p>
+          <div class="contact__text">
+            <h2 id="t-contact">Parlons de votre besoin.</h2>
+            <p class="contact__lead">Réponse sous 3&nbsp;jours ouvrés. Le premier échange est gratuit.</p>
+            <ul class="contact__links" role="list">
+              <li><a href="mailto:contact@gabin-simond.fr"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#mail"/></svg>contact@gabin-simond.fr</a></li>
+              <li><a href="tel:+33761168918"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#telephone"/></svg>+33 7 61 16 89 18</a></li>
+              <li><a href="https://github.com/GabinSMD" rel="noopener"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#github"/></svg>GitHub</a></li>
+            </ul>
+          </div>
           <div class="wizard" id="demande" hidden>
+            <progress class="wizard__bar" max="5" value="1" aria-hidden="true"></progress>
             <p class="wizard__progress"></p>
             <fieldset class="wizard__step" data-step="besoin" tabindex="-1">
               <legend>De quoi avez-vous besoin&nbsp;?</legend>
               <div class="wizard__choices">
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="outil" aria-pressed="false">Un outil sur mesure (application web ou mobile)</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="audit" aria-pressed="false">Un audit de sécurité ou un test d’intrusion</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="wordpress" aria-pressed="false">Un site WordPress clés en main</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="hebergement" aria-pressed="false">Sécurité et hébergement de vos services</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="autre" aria-pressed="false">Autre chose</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="outil" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#marteau"/></svg>Un outil sur mesure</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="audit" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#bouclier"/></svg>Un audit de sécurité</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="wordpress" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#wordpress"/></svg>Un site WordPress</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="hebergement" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#serveur"/></svg>De l’hébergement sécurisé</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="autre" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg>Autre chose</button>
               </div>
             </fieldset>
             <fieldset class="wizard__step" data-step="outil" tabindex="-1" hidden>
               <legend>Où en êtes-vous&nbsp;?</legend>
               <div class="wizard__choices">
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="idee" aria-pressed="false">Ce n’est qu’une idée</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="clair" aria-pressed="false">Le besoin est clair, mais il n’y a pas encore d’outil</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="existant" aria-pressed="false">Un outil existe, à refaire ou à améliorer</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="idee" aria-pressed="false">Ce n’est qu’une idée</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="clair" aria-pressed="false">Le besoin est clair, sans outil encore</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="existant" aria-pressed="false">Un outil existe, à refaire ou à améliorer</button>
               </div>
               <button class="wizard__back" type="button">Retour</button>
             </fieldset>
             <fieldset class="wizard__step" data-step="audit" tabindex="-1" hidden>
               <legend>Que faut-il tester&nbsp;? <span class="wizard__hint">Plusieurs choix possibles.</span></legend>
               <div class="wizard__choices">
-                <label class="wizard__check"><input type="checkbox" value="Applications web et API"> Applications web et API</label>
-                <label class="wizard__check"><input type="checkbox" value="Applications mobiles"> Applications mobiles</label>
-                <label class="wizard__check"><input type="checkbox" value="Infrastructure exposée sur Internet"> Infrastructure exposée sur Internet</label>
-                <label class="wizard__check"><input type="checkbox" value="Réseau interne et Active Directory"> Réseau interne et Active Directory</label>
-                <label class="wizard__check"><input type="checkbox" value="Configuration du cloud et des postes"> Configuration du cloud et des postes</label>
+                <label class="wizard__check"><input type="checkbox" value="Applications web et API"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#web"/></svg>Applications web et API</label>
+                <label class="wizard__check"><input type="checkbox" value="Applications mobiles"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#mobile"/></svg>Applications mobiles</label>
+                <label class="wizard__check"><input type="checkbox" value="Infrastructure exposée sur Internet"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nuage"/></svg>Infrastructure exposée sur Internet</label>
+                <label class="wizard__check"><input type="checkbox" value="Réseau interne et Active Directory"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#reseau"/></svg>Réseau interne et Active Directory</label>
+                <label class="wizard__check"><input type="checkbox" value="Configuration du cloud et des postes"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#poste"/></svg>Configuration du cloud et des postes</label>
                 <label class="wizard__check"><input type="checkbox" value="Je ne sais pas encore" data-unsure> Je ne sais pas encore</label>
               </div>
-              <button class="btn btn--light wizard__next" type="button">Continuer</button>
+              <button class="btn btn--primary wizard__next" type="button">Continuer</button>
               <button class="wizard__back" type="button">Retour</button>
             </fieldset>
             <fieldset class="wizard__step" data-step="domaine" tabindex="-1" hidden>
               <legend>Avez-vous déjà un nom de domaine&nbsp;?</legend>
               <div class="wizard__choices">
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="oui" aria-pressed="false">Oui</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="non" aria-pressed="false">Non</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="nsp" aria-pressed="false">Je ne sais pas</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="oui" aria-pressed="false">Oui</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="non" aria-pressed="false">Non</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="nsp" aria-pressed="false">Je ne sais pas</button>
               </div>
               <button class="wizard__back" type="button">Retour</button>
             </fieldset>
             <fieldset class="wizard__step" data-step="echeance" tabindex="-1" hidden>
               <legend>Pour quand&nbsp;?</legend>
               <div class="wizard__choices">
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="vite" aria-pressed="false">Dès que possible</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="1-3" aria-pressed="false">Dans 1 à 3 mois</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="tard" aria-pressed="false">Plus tard</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="libre" aria-pressed="false">Pas de date fixe</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="vite" aria-pressed="false">Dès que possible</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="1-3" aria-pressed="false">Dans 1 à 3 mois</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="tard" aria-pressed="false">Plus tard</button>
+                <button class="btn btn--ghost wizard__choice" type="button" data-value="libre" aria-pressed="false">Pas de date fixe</button>
               </div>
               <button class="wizard__back" type="button">Retour</button>
             </fieldset>
@@ -441,7 +502,7 @@
               <p class="wizard__hint" id="wizard-hint">Facultatif. Par exemple&nbsp;: club de 200 adhérents, inscriptions gérées sur papier.</p>
               <textarea id="wizard-contexte" rows="3" aria-labelledby="wizard-q-contexte" aria-describedby="wizard-hint wizard-count"></textarea>
               <p class="wizard__count" id="wizard-count"></p>
-              <button class="btn btn--light wizard__next" type="button">Continuer</button>
+              <button class="btn btn--primary wizard__next" type="button">Continuer</button>
               <button class="wizard__back" type="button">Retour</button>
             </fieldset>
             <fieldset class="wizard__step" data-step="coordonnees" tabindex="-1" hidden>
@@ -464,23 +525,17 @@
                 <pre class="wizard__preview"></pre>
               </details>
               <div class="actions">
-                <button class="btn btn--light wizard__send" type="button">Envoyer ma demande</button>
+                <button class="btn btn--primary wizard__send" type="button">Envoyer ma demande</button>
               </div>
               <p class="wizard__status" role="status"></p>
-              <p class="wizard__fallback">Vous préférez votre messagerie&nbsp;? <a class="wizard__mailto" href="#demande">Préparer un e-mail</a> ou <button class="wizard__copy" type="button">copier la demande</button>.</p>
-              <p class="wizard__privacy">Votre demande m’est transmise par e-mail, sans être conservée par le site. <a href="mentions-legales.html#donnees" target="_blank" rel="noopener">En savoir plus (nouvel onglet)</a>.</p>
+              <p class="wizard__fallback">Ou&nbsp;: <a class="wizard__mailto" href="#demande">préparer un e&#8209;mail</a> ou <button class="wizard__copy" type="button">copier la demande</button>.</p>
+              <p class="wizard__privacy">Transmise par e-mail, jamais conservée par le site. <a href="mentions-legales.html#donnees" target="_blank" rel="noopener">En savoir plus (nouvel onglet)</a>.</p>
               <button class="wizard__back" type="button">Retour</button>
             </fieldset>
             <div class="wizard__done" role="status" tabindex="-1" hidden>
               <p class="wizard__done-title">Merci, votre demande est envoyée.</p>
               <p>Je vous réponds sous 3&nbsp;jours ouvrés à l’adresse indiquée.</p>
             </div>
-          </div>
-          <p class="contact__alt" data-wizard-alt hidden>Ou contactez-moi directement&nbsp;:</p>
-          <div class="actions">
-            <a class="btn btn--light" href="mailto:contact@gabin-simond.fr?subject=Mon%20besoin&amp;body=Bonjour%2C%0D%0A%0D%0AMon%20besoin%20%3A%0D%0A%0D%0AMon%20contexte%20%3A%0D%0A%0D%0AMon%20%C3%A9ch%C3%A9ance%20%3A%0D%0A">contact@gabin-simond.fr</a>
-            <a class="btn btn--onblue" href="tel:+33761168918">+33 7 61 16 89 18</a>
-            <a class="btn btn--onblue" href="https://github.com/GabinSMD" rel="noopener">GitHub<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </div>

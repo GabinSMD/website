@@ -95,6 +95,7 @@ function setup(root) {
   var history = ['besoin'];
   var steps = Array.prototype.slice.call(root.querySelectorAll('[data-step]'));
   var progress = root.querySelector('.wizard__progress');
+  var bar = root.querySelector('.wizard__bar');
   var preview = root.querySelector('.wizard__preview');
   var mailto = root.querySelector('.wizard__mailto');
   var send = root.querySelector('.wizard__send');
@@ -119,11 +120,13 @@ function setup(root) {
   function show(step, focus) {
     steps.forEach(function (el) { el.hidden = el.dataset.step !== step; });
     done.hidden = true;
-    progress.hidden = false;
+    progress.hidden = bar.hidden = false;
     if (!sending) resetSend();
     // Le nombre exact d'étapes dépend du besoin : il n'est connu qu'une fois le besoin choisi.
     progress.textContent = step === 'besoin' ? 'Étape 1 sur 4 ou 5' :
       'Étape ' + (stepsFor(answers.besoin.value).indexOf(step) + 1) + ' sur ' + stepsFor(answers.besoin.value).length;
+    bar.max = step === 'besoin' ? 5 : stepsFor(answers.besoin.value).length;
+    bar.value = history.length;
     status.textContent = '';
     if (step === 'coordonnees') refresh();
     if (focus) root.querySelector('[data-step="' + step + '"]').focus();
@@ -216,7 +219,7 @@ function setup(root) {
       });
     }).then(function () {
       steps.forEach(function (el) { el.hidden = true; });
-      progress.hidden = true;
+      progress.hidden = bar.hidden = true;
       status.textContent = '';
       resetSend();
       done.hidden = false;
@@ -260,7 +263,6 @@ function setup(root) {
 
   show('besoin', false);
   root.hidden = false;
-  document.querySelectorAll('[data-wizard-alt]').forEach(function (el) { el.hidden = false; });
 }
 
 if (typeof document !== 'undefined') {
