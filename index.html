@@ -26,7 +26,7 @@
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=30">
   <script src="theme.js"></script>
-  <script type="module" src="contact.js?v=25"></script>
+  <script type="module" src="contact.js?v=30"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -122,7 +122,7 @@
           </ol>
         </div>
         <div class="actions offer__cta">
-          <a class="btn btn--primary" href="#contact" data-wizard-start="outil">Décrire mon besoin</a>
+          <a class="btn btn--primary" href="#contact" data-need="outil">Décrire mon besoin</a>
           <a class="btn btn--ghost" href="#projets">Voir mes projets</a>
         </div>
       </div>
@@ -293,7 +293,7 @@
             <li class="flow__step">
               <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg></span>
               <h4>Cadrage</h4>
-              <p>Un questionnaire, 30&nbsp;minutes d’échange</p>
+              <p>Votre demande, puis 30&nbsp;minutes d’échange</p>
             </li>
             <li class="flow__step">
               <span class="flow__dot"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#signature"/></svg></span>
@@ -344,7 +344,7 @@
           <li>Vos données ni conservées ni réutilisées</li>
         </ul>
         <div class="actions offer__cta">
-          <a class="btn btn--primary" href="mailto:contact@gabin-simond.fr?subject=Audit%20de%20s%C3%A9curit%C3%A9%20%E2%80%93%20questionnaire%20de%20cadrage" data-wizard-start="audit">Décrire mon besoin d’audit</a>
+          <a class="btn btn--primary" href="mailto:contact@gabin-simond.fr?subject=Audit%20de%20s%C3%A9curit%C3%A9%20%E2%80%93%20demande" data-need="audit">Décrire mon besoin d’audit</a>
         </div>
       </div>
     </section>
@@ -393,23 +393,36 @@
           <h3>Outils</h3>
           <dl class="toolrows">
             <div class="toolrow">
-              <dt>Sécurité</dt>
+              <dt>Web et mobile</dt>
               <dd>
-                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#authelia"/></svg>Authelia</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#vaultwarden"/></svg>Vaultwarden</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#yubico"/></svg>YubiKey</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#trivy"/></svg>Trivy</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#renovate"/></svg>Renovate</li></ul>
-                <p class="logos__more">Aussi&nbsp;: CrowdSec, Fail2ban, SOPS + age, Gitleaks, CodeQL, Restic</p>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#typescript"/></svg>TypeScript</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#react"/></svg>React</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nextdotjs"/></svg>Next.js</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#tailwindcss"/></svg>Tailwind CSS</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#vite"/></svg>Vite</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#pwa"/></svg>PWA</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#expo"/></svg>Expo</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nodedotjs"/></svg>Node.js</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nestjs"/></svg>NestJS</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#fastify"/></svg>Fastify</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#bun"/></svg>Bun</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#cloudflareworkers"/></svg>Cloudflare Workers</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#claude"/></svg>Claude</li></ul>
+              </dd>
+            </div>
+            <div class="toolrow">
+              <dt>Données et tests</dt>
+              <dd>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#postgresql"/></svg>PostgreSQL</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#redis"/></svg>Redis</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#sqlite"/></svg>SQLite</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#prisma"/></svg>Prisma</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#drizzle"/></svg>Drizzle</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#vitest"/></svg>Vitest</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#jest"/></svg>Jest</li></ul>
+                <p class="logos__more">Aussi&nbsp;: Playwright</p>
+              </dd>
+            </div>
+            <div class="toolrow">
+              <dt>Autres langages</dt>
+              <dd>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#python"/></svg>Python</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#kotlin"/></svg>Kotlin</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#openjdk"/></svg>Java</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#gnubash"/></svg>Bash</li></ul>
               </dd>
             </div>
             <div class="toolrow">
               <dt>Infra et hébergement</dt>
               <dd>
-                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#proxmox"/></svg>Proxmox</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#docker"/></svg>Docker</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#debian"/></svg>Debian</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#traefikproxy"/></svg>Traefik</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#caddy"/></svg>Caddy</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#tailscale"/></svg>Tailscale</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#cloudflare"/></svg>Cloudflare</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#terraform"/></svg>Terraform</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#ansible"/></svg>Ansible</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#forgejo"/></svg>Forgejo</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#grafana"/></svg>Grafana</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#prometheus"/></svg>Prometheus</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#githubactions"/></svg>GitHub Actions</li></ul>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#proxmox"/></svg>Proxmox</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#docker"/></svg>Docker</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#debian"/></svg>Debian</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#traefikproxy"/></svg>Traefik</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#caddy"/></svg>Caddy</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#tailscale"/></svg>Tailscale</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#adguard"/></svg>AdGuard</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#cloudflare"/></svg>Cloudflare</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#terraform"/></svg>Terraform</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#opentofu"/></svg>OpenTofu</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#ansible"/></svg>Ansible</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#forgejo"/></svg>Forgejo</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#grafana"/></svg>Grafana</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#prometheus"/></svg>Prometheus</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#githubactions"/></svg>GitHub Actions</li></ul>
                 <p class="logos__more">Aussi&nbsp;: Loki</p>
               </dd>
             </div>
             <div class="toolrow">
-              <dt>Développement</dt>
+              <dt>Sécurité</dt>
               <dd>
-                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#typescript"/></svg>TypeScript</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#react"/></svg>React</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#vite"/></svg>Vite</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#pwa"/></svg>PWA</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#nodedotjs"/></svg>Node.js</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#fastify"/></svg>Fastify</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#bun"/></svg>Bun</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#vitest"/></svg>Vitest</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#cloudflareworkers"/></svg>Cloudflare Workers</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#postgresql"/></svg>PostgreSQL</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#redis"/></svg>Redis</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#gnubash"/></svg>Bash</li></ul>
+                <ul class="logos" role="list"><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#authelia"/></svg>Authelia</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#vaultwarden"/></svg>Vaultwarden</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#yubico"/></svg>YubiKey</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#trivy"/></svg>Trivy</li><li><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#renovate"/></svg>Renovate</li></ul>
+                <p class="logos__more">Aussi&nbsp;: CrowdSec, Fail2ban, SOPS + age, Gitleaks, CodeQL, Restic</p>
               </dd>
             </div>
           </dl>
@@ -420,107 +433,49 @@
     <section class="section" id="contact" aria-labelledby="t-contact">
       <div class="wrap">
         <div class="contact">
-          <svg class="contact__logo" viewBox="0 0 256 262" aria-hidden="true"><path d="M46 0H256V46H46V153H0V46A46 46 0 0 1 46 0ZM101 107H256V216A46 46 0 0 1 210 262H0V217H210V153H101Z"/></svg>
-          <h2 id="t-contact">Parlons de votre besoin.</h2>
-          <p class="contact__lead">Dites-m’en un peu plus sur votre projet&nbsp;: je vous réponds sous 3&nbsp;jours ouvrés. Le premier échange est gratuit.</p>
-          <div class="wizard" id="demande" hidden>
-            <p class="wizard__progress"></p>
-            <fieldset class="wizard__step" data-step="besoin" tabindex="-1">
-              <legend>De quoi avez-vous besoin&nbsp;?</legend>
-              <div class="wizard__choices">
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="outil" aria-pressed="false">Un outil sur mesure (application web ou mobile)</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="audit" aria-pressed="false">Un audit de sécurité ou un test d’intrusion</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="wordpress" aria-pressed="false">Un site WordPress clés en main</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="hebergement" aria-pressed="false">Sécurité et hébergement de vos services</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="autre" aria-pressed="false">Autre chose</button>
-              </div>
-            </fieldset>
-            <fieldset class="wizard__step" data-step="outil" tabindex="-1" hidden>
-              <legend>Où en êtes-vous&nbsp;?</legend>
-              <div class="wizard__choices">
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="idee" aria-pressed="false">Ce n’est qu’une idée</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="clair" aria-pressed="false">Le besoin est clair, mais il n’y a pas encore d’outil</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="existant" aria-pressed="false">Un outil existe, à refaire ou à améliorer</button>
-              </div>
-              <button class="wizard__back" type="button">Retour</button>
-            </fieldset>
-            <fieldset class="wizard__step" data-step="audit" tabindex="-1" hidden>
-              <legend>Que faut-il tester&nbsp;? <span class="wizard__hint">Plusieurs choix possibles.</span></legend>
-              <div class="wizard__choices">
-                <label class="wizard__check"><input type="checkbox" value="Applications web et API"> Applications web et API</label>
-                <label class="wizard__check"><input type="checkbox" value="Applications mobiles"> Applications mobiles</label>
-                <label class="wizard__check"><input type="checkbox" value="Infrastructure exposée sur Internet"> Infrastructure exposée sur Internet</label>
-                <label class="wizard__check"><input type="checkbox" value="Réseau interne et Active Directory"> Réseau interne et Active Directory</label>
-                <label class="wizard__check"><input type="checkbox" value="Configuration du cloud et des postes"> Configuration du cloud et des postes</label>
-                <label class="wizard__check"><input type="checkbox" value="Je ne sais pas encore" data-unsure> Je ne sais pas encore</label>
-              </div>
-              <button class="btn btn--light wizard__next" type="button">Continuer</button>
-              <button class="wizard__back" type="button">Retour</button>
-            </fieldset>
-            <fieldset class="wizard__step" data-step="domaine" tabindex="-1" hidden>
-              <legend>Avez-vous déjà un nom de domaine&nbsp;?</legend>
-              <div class="wizard__choices">
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="oui" aria-pressed="false">Oui</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="non" aria-pressed="false">Non</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="nsp" aria-pressed="false">Je ne sais pas</button>
-              </div>
-              <button class="wizard__back" type="button">Retour</button>
-            </fieldset>
-            <fieldset class="wizard__step" data-step="echeance" tabindex="-1" hidden>
-              <legend>Pour quand&nbsp;?</legend>
-              <div class="wizard__choices">
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="vite" aria-pressed="false">Dès que possible</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="1-3" aria-pressed="false">Dans 1 à 3 mois</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="tard" aria-pressed="false">Plus tard</button>
-                <button class="btn btn--onblue wizard__choice" type="button" data-value="libre" aria-pressed="false">Pas de date fixe</button>
-              </div>
-              <button class="wizard__back" type="button">Retour</button>
-            </fieldset>
-            <fieldset class="wizard__step" data-step="contexte" tabindex="-1" hidden>
-              <legend><span id="wizard-q-contexte">Votre contexte en quelques mots</span></legend>
-              <p class="wizard__hint" id="wizard-hint">Facultatif. Par exemple&nbsp;: club de 200 adhérents, inscriptions gérées sur papier.</p>
-              <textarea id="wizard-contexte" rows="3" aria-labelledby="wizard-q-contexte" aria-describedby="wizard-hint wizard-count"></textarea>
-              <p class="wizard__count" id="wizard-count"></p>
-              <button class="btn btn--light wizard__next" type="button">Continuer</button>
-              <button class="wizard__back" type="button">Retour</button>
-            </fieldset>
-            <fieldset class="wizard__step" data-step="coordonnees" tabindex="-1" hidden>
-              <legend>Où puis-je vous répondre&nbsp;?</legend>
-              <div class="wizard__field">
-                <label for="wizard-email">Votre e-mail</label>
-                <input id="wizard-email" type="email" autocomplete="email" inputmode="email" required>
-                <p class="wizard__error" id="wizard-email-error" hidden>Indiquez une adresse e-mail valide pour que je puisse vous répondre.</p>
-              </div>
-              <div class="wizard__field">
-                <label for="wizard-name">Votre nom <span class="wizard__optional">(facultatif)</span></label>
-                <input id="wizard-name" type="text" autocomplete="name" maxlength="100">
-              </div>
-              <div class="wizard__trap" aria-hidden="true">
-                <label for="wizard-hp">Laisser ce champ vide</label>
-                <input id="wizard-hp" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <details class="wizard__recap">
-                <summary>Relire ma demande</summary>
-                <pre class="wizard__preview"></pre>
-              </details>
-              <div class="actions">
-                <button class="btn btn--light wizard__send" type="button">Envoyer ma demande</button>
-              </div>
-              <p class="wizard__status" role="status"></p>
-              <p class="wizard__fallback">Vous préférez votre messagerie&nbsp;? <a class="wizard__mailto" href="#demande">Préparer un e-mail</a> ou <button class="wizard__copy" type="button">copier la demande</button>.</p>
-              <p class="wizard__privacy">Votre demande m’est transmise par e-mail, sans être conservée par le site. <a href="mentions-legales.html#donnees" target="_blank" rel="noopener">En savoir plus (nouvel onglet)</a>.</p>
-              <button class="wizard__back" type="button">Retour</button>
-            </fieldset>
-            <div class="wizard__done" role="status" tabindex="-1" hidden>
-              <p class="wizard__done-title">Merci, votre demande est envoyée.</p>
-              <p>Je vous réponds sous 3&nbsp;jours ouvrés à l’adresse indiquée.</p>
-            </div>
+          <div class="contact__text">
+            <h2 id="t-contact">Parlons de votre besoin.</h2>
+            <p class="contact__lead">Réponse sous 3&nbsp;jours ouvrés. Le premier échange est gratuit.</p>
+            <ul class="contact__links" role="list">
+              <li><a href="mailto:contact@gabin-simond.fr"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#mail"/></svg>contact@gabin-simond.fr</a></li>
+              <li><a href="tel:+33761168918"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#telephone"/></svg>+33 7 61 16 89 18</a></li>
+              <li><a href="https://github.com/GabinSMD" rel="noopener"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#github"/></svg>GitHub</a></li>
+            </ul>
           </div>
-          <p class="contact__alt" data-wizard-alt hidden>Ou contactez-moi directement&nbsp;:</p>
-          <div class="actions">
-            <a class="btn btn--light" href="mailto:contact@gabin-simond.fr?subject=Mon%20besoin&amp;body=Bonjour%2C%0D%0A%0D%0AMon%20besoin%20%3A%0D%0A%0D%0AMon%20contexte%20%3A%0D%0A%0D%0AMon%20%C3%A9ch%C3%A9ance%20%3A%0D%0A">contact@gabin-simond.fr</a>
-            <a class="btn btn--onblue" href="tel:+33761168918">+33 7 61 16 89 18</a>
-            <a class="btn btn--onblue" href="https://github.com/GabinSMD" rel="noopener">GitHub<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <form class="form" id="demande" aria-labelledby="t-contact" novalidate hidden>
+            <fieldset class="form__needs">
+              <legend>Votre besoin</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="besoin" value="outil"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#marteau"/></svg>Outil sur mesure</label>
+                <label class="chip"><input type="radio" name="besoin" value="audit"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#bouclier"/></svg>Audit de sécurité</label>
+                <label class="chip"><input type="radio" name="besoin" value="wordpress"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#wordpress"/></svg>Site WordPress</label>
+                <label class="chip"><input type="radio" name="besoin" value="hebergement"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#serveur"/></svg>Hébergement</label>
+                <label class="chip"><input type="radio" name="besoin" value="autre"><svg class="ico" aria-hidden="true"><use href="images/icones.svg?v=30#message"/></svg>Autre</label>
+              </div>
+            </fieldset>
+            <div class="form__field">
+              <label for="demande-message">Votre message</label>
+              <p class="form__hint" id="demande-message-hint">Votre activité, le problème à résoudre, la date souhaitée.</p>
+              <textarea id="demande-message" rows="4" required data-hint="demande-message-hint" aria-describedby="demande-message-hint"></textarea>
+              <p class="form__error" id="demande-message-error" hidden>Écrivez quelques mots sur votre besoin.</p>
+            </div>
+            <div class="form__field">
+              <label for="demande-email">Votre e-mail</label>
+              <input id="demande-email" type="email" autocomplete="email" inputmode="email" required>
+              <p class="form__error" id="demande-email-error" hidden>Indiquez une adresse e-mail valide.</p>
+            </div>
+            <div class="form__trap" aria-hidden="true">
+              <label for="demande-hp">Laisser ce champ vide</label>
+              <input id="demande-hp" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn--primary form__send" type="submit">Envoyer</button>
+            <p class="form__status" role="status"></p>
+            <p class="form__fallback" hidden><a class="form__mailto" href="mailto:contact@gabin-simond.fr">Envoyer depuis ma messagerie</a> <button class="form__copy" type="button">Copier ma demande</button></p>
+            <p class="form__privacy">Transmis par e-mail, jamais conservé par le site. <a href="mentions-legales.html#donnees" target="_blank" rel="noopener">En savoir plus (nouvel onglet)</a></p>
+          </form>
+          <div class="form form__done" tabindex="-1" hidden>
+            <p class="form__done-title">Merci, votre demande est envoyée.</p>
+            <p>Je vous réponds sous 3&nbsp;jours ouvrés.</p>
           </div>
         </div>
       </div>
