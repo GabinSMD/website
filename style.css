@@ -335,8 +335,18 @@ strong { font-weight: 600; color: var(--ink); }
 }
 @media (max-width: 48rem) {
   .project { grid-column: 1 / -1; }
-  .project--lead, .project--more { flex-direction: column; }
-  .project--lead .project__shot, .project--more .project__shot { flex: none; border-inline-end: 0; border-block-end: 1px solid var(--line); }
+  .project--lead { flex-direction: column; }
+  .project--lead .project__shot { flex: none; border-inline-end: 0; border-block-end: 1px solid var(--line); }
+  /* Phones: the smaller projects become short rows, a thumbnail beside the text */
+  .project--more .project__shot { flex: 0 0 6.5rem; }
+  .project--more .project__shot img { object-position: center; }
+  #p-streambox .project__shot img { object-position: 82% center; }
+  #p-homelab .project__shot img { object-position: left top; }
+  .project--more .project__body { min-width: 0; padding: 1rem 1.125rem 0.375rem; }
+  .project--more h3 { font-size: 1.125rem; }
+  .project--more .project__desc { margin-block-start: 0.375rem; font-size: 0.9375rem; }
+  .project--more .tags { display: none; }
+  .project--more .project__links { padding-block-start: 0.25rem; }
 }
 
 /* Phones, where the header scrolls away: the contact button stays at hand between the hero and the profile */
@@ -374,7 +384,14 @@ strong { font-weight: 600; color: var(--ink); }
 .logos li { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; }
 .logos .ico { inline-size: 1.375rem; block-size: 1.375rem; color: var(--ink); }
 .logos__more { margin-block-start: 0.75rem; font-size: 0.875rem; }
-@media (max-width: 48rem) { .toolrow { grid-template-columns: minmax(0, 1fr); } }
+.tools__toggle { display: none; }
+@media (max-width: 48rem) {
+  .toolrow { grid-template-columns: minmax(0, 1fr); }
+  /* Folded on phones, once tools.js has shown the button that opens the list */
+  .tools__toggle:not([hidden]) { display: inline-flex; }
+  .tools__toggle[aria-expanded="false"]:not([hidden]) + .toolrows { display: none; }
+  .tools__toggle[aria-expanded="true"] + .toolrows { margin-block-start: 1.25rem; }
+}
 
 #contact { border-block-end: 0; }
 
