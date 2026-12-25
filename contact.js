@@ -92,7 +92,8 @@ export function isEmail(value) {
 // ---------- Page ----------
 function setup(root) {
   var answers = {};
-  var history = ['besoin'];
+  var path = ['besoin']; // les étapes parcourues, la dernière est affichée
+  var visit = String(Date.now()); // reconnaît les entrées d'historique de cette page, pas celles d'avant un rechargement
   var steps = Array.prototype.slice.call(root.querySelectorAll('[data-step]'));
   var progress = root.querySelector('.wizard__progress');
   var bar = root.querySelector('.wizard__bar');
@@ -109,7 +110,7 @@ function setup(root) {
   var done = root.querySelector('.wizard__done');
   var sending = false;
 
-  function current() { return history[history.length - 1]; }
+  function current() { return path[path.length - 1]; }
 
   function refresh() {
     var message = buildMessage(answers);
@@ -126,24 +127,67 @@ function setup(root) {
     progress.textContent = step === 'besoin' ? 'Étape 1 sur 4 ou 5' :
       'Étape ' + (stepsFor(answers.besoin.value).indexOf(step) + 1) + ' sur ' + stepsFor(answers.besoin.value).length;
     bar.max = step === 'besoin' ? 5 : stepsFor(answers.besoin.value).length;
-    bar.value = history.length;
+    bar.value = path.length;
     status.textContent = '';
     if (step === 'coordonnees') refresh();
     if (focus) root.querySelector('[data-step="' + step + '"]').focus();
   }
 
-  function go(step) { history.push(step); show(step, true); }
+  // Chaque question a son entrée dans l'historique : le bouton « retour » du navigateur revient à la précédente.
+  // « chained » : l'entrée juste avant celle-ci est bien la question précédente.
+  function state(chained) { return { visit: visit, path: path, besoin: answers.besoin, chained: chained }; }
+
+  function known(entry) { return Boolean(entry && entry.visit === visit); }
+
+  function go(step) {
+    // La page où le questionnaire commence devient l'entrée de la première question.
+    if (!known(window.history.state)) window.history.replaceState(state(false), '');
+    path = path.concat(step);
+    window.history.pushState(state(true), '');
+    show(step, true);
+  }
 
   function next() {
-    var path = stepsFor(answers.besoin.value);
-    go(path[path.indexOf(current()) + 1]);
+    var all = stepsFor(answers.besoin.value);
+    go(all[all.indexOf(current()) + 1]);
+  }
+
+  function back() {
+    var entry = window.history.state;
+    if (known(entry) && entry.chained) {
+      window.history.back();
+      return;
+    }
+    // Le visiteur a suivi un lien de la page entre-temps : l'entrée précédente n'est pas la question précédente.
+    path = path.slice(0, -1);
+    window.history.pushState(state(false), '');
+    show(current(), true);
+  }
+
+  window.addEventListener('popstate', function (event) {
+    // Un simple lien vers une section déclenche aussi « popstate », sans état : le questionnaire ne bouge pas.
+    if (!known(event.state)) return;
+    var before = current();
+    path = event.state.path;
+    if (event.state.besoin) {
+      answers.besoin = event.state.besoin;
+      press('besoin', answers.besoin.value);
+    }
+    if (current() === before) return;
+    show(current(), false);
+    // Le navigateur rétablit lui-même la position de la page.
+    root.querySelector('[data-step="' + current() + '"]').focus({ preventScroll: true });
+  });
+
+  function press(step, value) {
+    root.querySelectorAll('[data-step="' + step + '"] .wizard__choice').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.value === value));
+    });
   }
 
   function choose(button) {
     var step = current();
-    root.querySelectorAll('[data-step="' + step + '"] .wizard__choice').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b === button));
-    });
+    press(step, button.dataset.value);
     answers[step] = { value: button.dataset.value, label: button.textContent.trim() };
     next();
   }
@@ -158,10 +202,8 @@ function setup(root) {
         answers.audit = { labels: Array.prototype.map.call(checked, function (c) { return c.value; }) };
       }
       next();
-    } else if (target === send) submit(); else if (target.classList.contains('wizard__back') && history.length > 1) {
-      history.pop();
-      show(current(), true);
-    } else if (target.classList.contains('wizard__copy')) {
+    } else if (target === send) submit(); else if (target.classList.contains('wizard__back') && path.length > 1) back();
+    else if (target.classList.contains('wizard__copy')) {
       var message = buildMessage(answers);
       var text = 'À : ' + ADDRESS + '\nObjet : ' + message.subject + '\n\n' + message.body;
       var copied = function () { say('Demande copiée. Collez-la dans un e-mail à ' + ADDRESS + '.'); };
@@ -256,8 +298,12 @@ function setup(root) {
       // Ctrl, Cmd ou Maj + clic : le visiteur veut le lien e-mail lui-même.
       if (!start || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      history = ['besoin'];
-      choose(start); // le focus sur l'étape fait défiler jusqu'au questionnaire
+      path = ['besoin'];
+      // Défiler avant de créer les entrées d'historique : « Retour » reste alors au questionnaire,
+      // et un retour de plus ramène à l'endroit de la page où se trouvait le lien.
+      window.history.pushState(state(false), '');
+      root.scrollIntoView({ block: 'center', behavior: 'instant' });
+      choose(start);
     });
   });
 
